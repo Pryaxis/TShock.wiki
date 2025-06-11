@@ -31,7 +31,7 @@
     * [欢迎消息(motd.txt)](./(中文)-欢迎消息)
     * [地图读写接口](./(中文)-地图读写接口)
   * 文档
-    * [主配置(config.json)](./(中文)-config.json文件介绍)
+    * [主配置(config.json)](./主配置(config.json))
     * [服务端角色配置(sscconfig.json)](./(中文)-sscconfig.json文件说明)
     * [权限](./(中文)-权限说明)
     * [REST端点](./(中文)-REST字段)
