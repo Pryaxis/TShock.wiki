@@ -16,7 +16,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 
 ## Upcoming changes
 - Added support for PostgreSQL as a database option. (@SakuraIsayeki)
-- Fix item disappeared when hitting an ItemFrame without permission. (@ACaiCat)
+- Fixed item disappeared when hitting an ItemFrame without permission. (@ACaiCat)
 - Fixed unable to place LogicSensors (@LaoSparrow)
 - Added player ban reloading to /reload. (@Terrabade)
 
