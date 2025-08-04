@@ -165,7 +165,7 @@ Disables IP bans by default, if no arguments are passed to the ban command.
 * **Default**: `False`
 
 ## DisableDungeonGuardian  
-Prevents the dungeon guardian from being spawned while sending players to their spawn point instead.
+Prevents the dungeon guardian from being spawned while sending players to their spawn point instead. (Deprecated)
 * **Field type**: `Boolean`
 * **Default**: `False`
 
