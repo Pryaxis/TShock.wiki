@@ -1,62 +1,6 @@
-## tshock.accountinfo.details
-Player can see advanced information about any user account.
-* **Commands**: `No associated commands.`
-
-## tshock.ignore.sendtilesquare
-Allow unrestricted SendTileSquare usage, for client side world editing.
-* **Commands**: `No associated commands.`
-
-## tshock.ignore.dropbanneditem
-Allow dropping banned items without the item being eaten.
-* **Commands**: `No associated commands.`
-
-## tshock.annoy
-User can annoy others.
-* **Commands**: `/annoy, /rocket, /firework`
-
-## tshock.admin.antibuild
-User can set build protection status.
-* **Commands**: `/antibuild`
-
-## tshock.admin.ban
-User can ban others.
-* **Commands**: `/ban`
-
-## tshock.world.time.bloodmoon
-User can force a blood moon.
-* **Commands**: `No associated commands.`
-
-## tshock.admin.broadcast
-User can broadcast messages.
-* **Commands**: `/broadcast (/bc /say)`
-
-## tshock.buff.self
-User can buff self.
-* **Commands**: `/buff`
-
-## tshock.buff.others
-User can buff other players.
-* **Commands**: `/gbuff (/buffplayer)`
-
-## tshock.npc.butcher
-User can kill all enemy npcs.
-* **Commands**: `/butcher`
-
-## tshock.ignore.ssc
-Bypass server side character checks.
-* **Commands**: `No associated commands.`
-
-## tshock.world.modify
-User can modify the world.
-* **Commands**: `No associated commands.`
-
 ## tshock.account.changepassword
 User can change password in game.
 * **Commands**: `/password`
-
-## tshock.canchat
-Player can chat.
-* **Commands**: `No associated commands.`
 
 ## tshock.account.login
 User can login in game.
@@ -66,29 +10,113 @@ User can login in game.
 User can logout in game.
 * **Commands**: `/logout`
 
-## tshock.world.paint
-User can paint tiles.
-* **Commands**: `No associated commands.`
-
-## tshock.partychat
-User can use party chat in game.
-* **Commands**: `/party (/p)`
-
 ## tshock.account.register
 User can register account in game.
 * **Commands**: `/register`
 
-## tshock.thirdperson
-User can talk in third person.
-* **Commands**: `/me`
+## tshock.accountinfo.check
+Player can check if a username is registered and see its last login time.
+* **Commands**: `/accountinfo (/ai)`
 
-## tshock.projectiles.usebanned
-Player can use banned projectiles.
+## tshock.accountinfo.details
+Player can see advanced information about any user account.
 * **Commands**: `No associated commands.`
 
-## tshock.tiles.usebanned
-Player can place banned tiles.
+## tshock.admin.antibuild
+User can set build protection status.
+* **Commands**: `/antibuild`
+
+## tshock.admin.ban
+User can ban others.
+* **Commands**: `/ban`
+
+## tshock.admin.broadcast
+User can broadcast messages.
+* **Commands**: `/broadcast (/bc /say)`
+
+## tshock.admin.group
+User can manage groups.
+* **Commands**: `/group`
+
+## tshock.admin.itemban
+User can manage item bans.
+* **Commands**: `/itemban`
+
+## tshock.admin.kick
+User can kick others.
+* **Commands**: `/kick`
+
+## tshock.admin.mute
+User can mute and unmute users.
+* **Commands**: `/mute (/unmute)`
+
+## tshock.admin.noban
+Prevents you from being banned.
 * **Commands**: `No associated commands.`
+
+## tshock.admin.nokick
+Prevents you from being kicked.
+* **Commands**: `No associated commands.`
+
+## tshock.admin.projectileban
+User can manage projectile bans.
+* **Commands**: `/projban`
+
+## tshock.admin.region
+User can manage regions.
+* **Commands**: `/region`
+
+## tshock.admin.savessi
+User can save all the players SSI (server side character) state.
+* **Commands**: `/overridessc (/ossc), /savessc`
+
+## tshock.admin.seeplayerids
+User can see the id of players with /who.
+* **Commands**: `No associated commands.`
+
+## tshock.admin.tempgroup
+User can elevate other users' groups temporarily.
+* **Commands**: `/tempgroup`
+
+## tshock.admin.tileban
+User can manage tile bans.
+* **Commands**: `/tileban`
+
+## tshock.admin.userinfo
+User can get other users' info.
+* **Commands**: `/userinfo (/ui)`
+
+## tshock.admin.viewlogs
+Specific log messages are sent to users with this permission.
+* **Commands**: `/displaylogs`
+
+## tshock.admin.warp
+User can manage warps.
+* **Commands**: `No associated commands.`
+
+## tshock.annoy
+User can annoy others.
+* **Commands**: `/annoy, /rocket, /firework`
+
+## tshock.buff.others
+User can buff other players.
+* **Commands**: `/gbuff (/buffplayer)`
+
+## tshock.buff.self
+User can buff self.
+* **Commands**: `/buff`
+
+## tshock.canchat
+Player can chat.
+* **Commands**: `No associated commands.`
+
+## tshock.cfg.createdumps
+User can create reference files of Terraria IDs and the permission matrix in the server folder.
+* **Commands**: `/dump-reference-data`
+
+## tshock.cfg.maintenance
+User is notified when an update is available, user can turn off / restart the server.
+* **Commands**: `/checkupdates, /off (/exit /stop), /off-nosave (/exit-nosave /stop-nosave), /version`
 
 ## tshock.cfg.password
 User can edit the server password.
@@ -98,61 +126,13 @@ User can edit the server password.
 User can reload the configurations file.
 * **Commands**: `/reload`
 
-## tshock.accountinfo.check
-Player can check if a username is registered and see its last login time.
-* **Commands**: `/accountinfo (/ai)`
+## tshock.cfg.whitelist
+User can modify the whitelist.
+* **Commands**: `/whitelist`
 
 ## tshock.clear
 User can clear items or projectiles.
 * **Commands**: `/clear`
-
-## tshock.npc.clearanglerquests
-User can clear the list of users who have completed an angler quest that day.
-* **Commands**: `/clearangler`
-
-## tshock.world.converthardmode
-User can convert hallow into corruption and vice-versa.
-* **Commands**: `No associated commands.`
-
-## tshock.cfg.createdumps
-User can create reference files of Terraria IDs and the permission matrix in the server folder.
-* **Commands**: `/dump-reference-data`
-
-## tshock.tp.demonconch
-User can use the Demon Conch.
-* **Commands**: `No associated commands.`
-
-## tshock.world.time.dropmeteor
-User can drop a meteor.
-* **Commands**: `No associated commands.`
-
-## tshock.world.setdungeon
-User can set the dungeon's location.
-* **Commands**: `/setdungeon`
-
-## tshock.world.time.eclipse
-User can force an eclipse.
-* **Commands**: `No associated commands.`
-
-## tshock.world.editregion
-Allows you to edit regions.
-* **Commands**: `No associated commands.`
-
-## tshock.world.editspawn
-Allows you to edit the spawn.
-* **Commands**: `/protectspawn`
-
-## tshock.world.time.fullmoon
-User can force a full moon.
-* **Commands**: `No associated commands.`
-
-## tshock.tp.getpos
-User can get the position of players.
-* **Commands**: `/pos`
-
-## tshock.item.give
-User can give items.
-* **Commands**: `/give (/g)`
 
 ## tshock.godmode
 Player recovers health as damage is taken.  Can be one shotted.
@@ -162,44 +142,24 @@ Player recovers health as damage is taken.  Can be one shotted.
 User can godmode other players.
 * **Commands**: `No associated commands.`
 
-## tshock.world.grow
-User can grow plants.
-* **Commands**: `/grow`
-
-## tshock.world.growevil
-User can grow evil biome plants.
-* **Commands**: `No associated commands.`
-
-## tshock.world.sethalloween
-User can force the server to Halloween mode.
-* **Commands**: `/forcehalloween`
-
-## tshock.world.hardmode
-User can change hardmode state.
-* **Commands**: `/hardmode`
-
 ## tshock.heal
 User can heal players.
 * **Commands**: `/heal`
 
-## tshock.tp.home
-User can use /home.
-* **Commands**: `/home`
-
-## tshock.npc.hurttown
-User can hurt town NPCs.
-* **Commands**: `No associated commands.`
-
 ## tshock.ignore.damage
 Prevents your actions from being ignored if damage is too high.
+* **Commands**: `No associated commands.`
+
+## tshock.ignore.dropbanneditem
+Allow dropping banned items without the item being eaten.
 * **Commands**: `No associated commands.`
 
 ## tshock.ignore.hp
 Prevents you from being disabled by abnormal HP.
 * **Commands**: `No associated commands.`
 
-## tshock.ignore.removetile
-Prevents you from being reverted by kill tile abuse detection.
+## tshock.ignore.itemstack
+Prevents you from being disabled by stack hack detection.
 * **Commands**: `No associated commands.`
 
 ## tshock.ignore.liquid
@@ -226,32 +186,36 @@ Prevents you from being reverted by place tile abuse detection.
 Prevents you from being disabled by projectile abuse detection.
 * **Commands**: `No associated commands.`
 
-## tshock.ignore.itemstack
-Prevents you from being disabled by stack hack detection.
+## tshock.ignore.removetile
+Prevents you from being reverted by kill tile abuse detection.
 * **Commands**: `No associated commands.`
 
-## tshock.admin.noban
-Prevents you from being banned.
+## tshock.ignore.sendtilesquare
+Allow unrestricted SendTileSquare usage, for client side world editing.
 * **Commands**: `No associated commands.`
 
-## tshock.admin.nokick
-Prevents you from being kicked.
+## tshock.ignore.ssc
+Bypass server side character checks.
 * **Commands**: `No associated commands.`
 
-## tshock.npc.invade
-User can start an invasion. Warning: high network use. Easy to abuse.
-* **Commands**: `No associated commands.`
+## tshock.info
+User can get the server info.
+* **Commands**: `/serverinfo`
+
+## tshock.item.give
+User can give items.
+* **Commands**: `/give (/g)`
 
 ## tshock.item.spawn
 User can spawn items.
 * **Commands**: `/item (/i)`
 
-## tshock.journey.biomespreadfreeze
-User can use Creative UI to stop the biome spread of the world.
+## tshock.item.usebanned
+Allows you to use banned items.
 * **Commands**: `No associated commands.`
 
-## tshock.journey.research
-User can contribute research by sacrificing items
+## tshock.journey.biomespreadfreeze
+User can use Creative UI to stop the biome spread of the world.
 * **Commands**: `No associated commands.`
 
 ## tshock.journey.godmode
@@ -268,6 +232,10 @@ User can use Creative UI to stop the world rain strength from changing.
 
 ## tshock.journey.rain.strength
 User can use Creative UI to set world rain strength/seed.
+* **Commands**: `No associated commands.`
+
+## tshock.journey.research
+User can contribute research by sacrificing items
 * **Commands**: `No associated commands.`
 
 ## tshock.journey.setdifficulty
@@ -298,157 +266,33 @@ User can use Creative UI to stop the world wind strength from changing.
 User can use Creative UI to set world wind strength/seed.
 * **Commands**: `No associated commands.`
 
-## tshock.admin.kick
-User can kick others.
-* **Commands**: `/kick`
-
 ## tshock.kill
 User can kill others.
 * **Commands**: `/kill (/slay)`
 
-## tshock.admin.viewlogs
-Specific log messages are sent to users with this permission.
-* **Commands**: `/displaylogs`
+## tshock.npc.butcher
+User can kill all enemy npcs.
+* **Commands**: `/butcher`
 
-## tshock.tp.magicconch
-User can use the Magic Conch.
+## tshock.npc.clearanglerquests
+User can clear the list of users who have completed an angler quest that day.
+* **Commands**: `/clearangler`
+
+## tshock.npc.hurttown
+User can hurt town NPCs.
 * **Commands**: `No associated commands.`
 
-## tshock.cfg.maintenance
-User is notified when an update is available, user can turn off / restart the server.
-* **Commands**: `/checkupdates, /off (/exit /stop), /off-nosave (/exit-nosave /stop-nosave), /version`
-
-## tshock.world.events.bloodmoon
-User can use the 'bloodmoon' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.world.events.eclipse
-User can use the 'eclipse' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.world.events
-User can use the 'worldevent' command
-* **Commands**: `/worldevent`
-
-## tshock.world.events.fullmoon
-User can use the 'fullmoon' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.admin.group
-User can manage groups.
-* **Commands**: `/group`
-
-## tshock.world.events.invasion
-User can use the 'invasion' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.admin.itemban
-User can manage item bans.
-* **Commands**: `/itemban`
-
-## tshock.world.events.lanternsnight
-User can use the 'lanternsnight' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.world.events.meteor
-User can use the 'meteor' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.admin.projectileban
-User can manage projectile bans.
-* **Commands**: `/projban`
-
-## tshock.world.events.rain
-User can use the 'rain' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.admin.region
-User can manage regions.
-* **Commands**: `/region`
-
-## tshock.world.events.sandstorm
-User can use the 'sandstorm' subcommand of the 'worldevent' command
-* **Commands**: `No associated commands.`
-
-## tshock.admin.tileban
-User can manage tile bans.
-* **Commands**: `/tileban`
-
-## tshock.admin.warp
-User can manage warps.
+## tshock.npc.invade
+User can start an invasion. Warning: high network use. Easy to abuse.
 * **Commands**: `No associated commands.`
 
 ## tshock.npc.maxspawns
 User can edit the max spawns.
 * **Commands**: `/maxspawns`
 
-## tshock.world.movenpc
-User can change the homes of NPCs.
-* **Commands**: `No associated commands.`
-
-## tshock.admin.mute
-User can mute and unmute users.
-* **Commands**: `/mute (/unmute)`
-
-## tshock.tp.pylon
-User can use pylons to teleport
-* **Commands**: `No associated commands.`
-
-## tshock.world.rain
-User can turn on or off the rain.
-* **Commands**: `No associated commands.`
-
 ## tshock.npc.rename
 User can rename NPCs.
 * **Commands**: `/renamenpc`
-
-## tshock.reservedslot
-Allows you to bypass the max slots for up to 5 slots above your max.
-* **Commands**: `No associated commands.`
-
-## tshock.respawn
-Player can respawn themselves.
-* **Commands**: `/respawn`
-
-## tshock.respawn.other
-Player can respawn others.
-* **Commands**: `No associated commands.`
-
-## tshock.tp.rod
-User can use the Rod of Discord.
-* **Commands**: `No associated commands.`
-
-## tshock.world.sandstorm
-User can turn on or off sandstorms.
-* **Commands**: `No associated commands.`
-
-## tshock.admin.savessi
-User can save all the players SSI (server side character) state.
-* **Commands**: `/overridessc (/ossc), /savessc`
-
-## tshock.admin.seeplayerids
-User can see the id of players with /who.
-* **Commands**: `No associated commands.`
-
-## tshock.sendemoji
-Player can send emotes.
-* **Commands**: `No associated commands.`
-
-## tshock.info
-User can get the server info.
-* **Commands**: `/serverinfo`
-
-## tshock.admin.tempgroup
-User can elevate other users' groups temporarily.
-* **Commands**: `/tempgroup`
-
-## tshock.slap
-User can slap others.
-* **Commands**: `/slap`
-
-## tshock.tp.spawn
-User can use /spawn.
-* **Commands**: `/spawn`
 
 ## tshock.npc.spawnboss
 User can spawn bosses.
@@ -474,33 +318,65 @@ User can start the dd2 event.
 User can start invasions (Goblin/Snow Legion) using items.
 * **Commands**: `No associated commands.`
 
+## tshock.npc.summonboss
+User can summon bosses using items.
+* **Commands**: `No associated commands.`
+
+## tshock.partychat
+User can use party chat in game.
+* **Commands**: `/party (/p)`
+
+## tshock.projectiles.usebanned
+Player can use banned projectiles.
+* **Commands**: `No associated commands.`
+
+## tshock.reservedslot
+Allows you to bypass the max slots for up to 5 slots above your max.
+* **Commands**: `No associated commands.`
+
+## tshock.respawn
+Player can respawn themselves.
+* **Commands**: `/respawn`
+
+## tshock.respawn.other
+Player can respawn others.
+* **Commands**: `No associated commands.`
+
+## tshock.sendemoji
+Player can send emotes.
+* **Commands**: `No associated commands.`
+
+## tshock.slap
+User can slap others.
+* **Commands**: `/slap`
+
+## tshock.ssc.upload
+User can upload their joined character data as SSC data.
+* **Commands**: `/uploadssc`
+
+## tshock.ssc.upload.others
+User can upload other players join data to the SSC database.
+* **Commands**: `No associated commands.`
+
 ## tshock.su
 Allows a user to elevate to superadmin for 10 minutes.
 * **Commands**: `/su, /sudo`
 
-## tshock.npc.summonboss
-User can summon bosses using items.
-* **Commands**: `No associated commands.`
+## tshock.superadmin.user
+Meant for super admins only.
+* **Commands**: `/user`
 
 ## tshock.synclocalarea
 Player can resync themselves with server state.
 * **Commands**: `/sync`
 
-## tshock.world.time.set
-User can set the time.
-* **Commands**: `/time`
+## tshock.thirdperson
+User can talk in third person.
+* **Commands**: `/me`
 
-## tshock.world.toggleexpert
-User can change expert state.
-* **Commands**: `/worldmode (/gamemode)`
-
-## tshock.world.toggleparty
-Player can toggle party event.
+## tshock.tiles.usebanned
+Player can place banned tiles.
 * **Commands**: `No associated commands.`
-
-## tshock.tp.self
-User can teleport to others.
-* **Commands**: `/tp`
 
 ## tshock.tp.allothers
 User can teleport *everyone* to them.
@@ -509,6 +385,22 @@ User can teleport *everyone* to them.
 ## tshock.tp.block
 Users can stop people from teleporting.
 * **Commands**: `/tpallow`
+
+## tshock.tp.demonconch
+User can use the Demon Conch.
+* **Commands**: `No associated commands.`
+
+## tshock.tp.getpos
+User can get the position of players.
+* **Commands**: `/pos`
+
+## tshock.tp.home
+User can use /home.
+* **Commands**: `/home`
+
+## tshock.tp.magicconch
+User can use the Magic Conch.
+* **Commands**: `No associated commands.`
 
 ## tshock.tp.npc
 User can teleport to an NPC.
@@ -526,40 +418,32 @@ Users can override teleport blocks.
 User can teleport to tile positions.
 * **Commands**: `/tppos`
 
-## tshock.tp.tppotion
-User can use Teleportation Potions.
+## tshock.tp.pylon
+User can use pylons to teleport
 * **Commands**: `No associated commands.`
+
+## tshock.tp.rod
+User can use the Rod of Discord.
+* **Commands**: `No associated commands.`
+
+## tshock.tp.self
+User can teleport to others.
+* **Commands**: `/tp`
 
 ## tshock.tp.silent
 Users can teleport to people without showing a notice
 * **Commands**: `No associated commands.`
 
-## tshock.ssc.upload
-User can upload their joined character data as SSC data.
-* **Commands**: `/uploadssc`
+## tshock.tp.spawn
+User can use /spawn.
+* **Commands**: `/spawn`
 
-## tshock.ssc.upload.others
-User can upload other players join data to the SSC database.
+## tshock.tp.tppotion
+User can use Teleportation Potions.
 * **Commands**: `No associated commands.`
 
-## tshock.item.usebanned
-Allows you to use banned items.
-* **Commands**: `No associated commands.`
-
-## tshock.world.time.usemoondial
-Player can use the Enchanted Moondial item.
-* **Commands**: `No associated commands.`
-
-## tshock.superadmin.user
-Meant for super admins only.
-* **Commands**: `/user`
-
-## tshock.admin.userinfo
-User can get other users' info.
-* **Commands**: `/userinfo (/ui)`
-
-## tshock.world.time.usesundial
-Player can use the Enchanted Sundial item.
+## tshock.tp.wormhole
+User can use wormhole potions.
 * **Commands**: `No associated commands.`
 
 ## tshock.warp
@@ -570,39 +454,154 @@ User can use warps.
 User can whisper to others.
 * **Commands**: `/reply (/r), /whisper (/w /tell /pm /dm), /wallow (/wa)`
 
-## tshock.cfg.whitelist
-User can modify the whitelist.
-* **Commands**: `/whitelist`
+## tshock.world.converthardmode
+User can convert hallow into corruption and vice-versa.
+* **Commands**: `No associated commands.`
 
-## tshock.world.wind
-User can modify the wind.
-* **Commands**: `/wind`
+## tshock.world.editregion
+Allows you to edit regions.
+* **Commands**: `No associated commands.`
+
+## tshock.world.editspawn
+Allows you to edit the spawn.
+* **Commands**: `/protectspawn`
+
+## tshock.world.events
+User can use the 'worldevent' command
+* **Commands**: `/worldevent`
+
+## tshock.world.events.bloodmoon
+User can use the 'bloodmoon' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.eclipse
+User can use the 'eclipse' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.fullmoon
+User can use the 'fullmoon' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.invasion
+User can use the 'invasion' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.lanternsnight
+User can use the 'lanternsnight' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.meteor
+User can use the 'meteor' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.rain
+User can use the 'rain' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.events.sandstorm
+User can use the 'sandstorm' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
+## tshock.world.grow
+User can grow plants.
+* **Commands**: `/grow`
+
+## tshock.world.growevil
+User can grow evil biome plants.
+* **Commands**: `No associated commands.`
+
+## tshock.world.hardmode
+User can change hardmode state.
+* **Commands**: `/hardmode`
 
 ## tshock.world.info
 User can get the world info.
 * **Commands**: `/worldinfo`
 
+## tshock.world.modify
+User can modify the world.
+* **Commands**: `No associated commands.`
+
+## tshock.world.movenpc
+User can change the homes of NPCs.
+* **Commands**: `No associated commands.`
+
+## tshock.world.paint
+User can paint tiles.
+* **Commands**: `No associated commands.`
+
+## tshock.world.rain
+User can turn on or off the rain.
+* **Commands**: `No associated commands.`
+
+## tshock.world.sandstorm
+User can turn on or off sandstorms.
+* **Commands**: `No associated commands.`
+
 ## tshock.world.save
 User can save the world.
 * **Commands**: `/save`
 
-## tshock.world.settleliquids
-User can settle liquids.
-* **Commands**: `/settle`
+## tshock.world.setdungeon
+User can set the dungeon's location.
+* **Commands**: `/setdungeon`
+
+## tshock.world.sethalloween
+User can force the server to Halloween mode.
+* **Commands**: `/forcehalloween`
 
 ## tshock.world.setspawn
 User can set the world spawn.
 * **Commands**: `/setspawn`
 
-## tshock.world.worldupgrades
-User can use world-based permanent boosters like Advanced Combat Techniques
-* **Commands**: `No associated commands.`
-
-## tshock.tp.wormhole
-User can use wormhole potions.
-* **Commands**: `No associated commands.`
+## tshock.world.settleliquids
+User can settle liquids.
+* **Commands**: `/settle`
 
 ## tshock.world.setxmas
 User can force the server to Christmas mode.
 * **Commands**: `/forcexmas`
 
+## tshock.world.time.bloodmoon
+User can force a blood moon.
+* **Commands**: `No associated commands.`
+
+## tshock.world.time.dropmeteor
+User can drop a meteor.
+* **Commands**: `No associated commands.`
+
+## tshock.world.time.eclipse
+User can force an eclipse.
+* **Commands**: `No associated commands.`
+
+## tshock.world.time.fullmoon
+User can force a full moon.
+* **Commands**: `No associated commands.`
+
+## tshock.world.time.set
+User can set the time.
+* **Commands**: `/time`
+
+## tshock.world.time.usemoondial
+Player can use the Enchanted Moondial item.
+* **Commands**: `No associated commands.`
+
+## tshock.world.time.usesundial
+Player can use the Enchanted Sundial item.
+* **Commands**: `No associated commands.`
+
+## tshock.world.toggleexpert
+User can change expert state.
+* **Commands**: `/worldmode (/gamemode)`
+
+## tshock.world.toggleparty
+Player can toggle party event.
+* **Commands**: `No associated commands.`
+
+## tshock.world.wind
+User can modify the wind.
+* **Commands**: `/wind`
+
+## tshock.world.worldupgrades
+User can use world-based permanent boosters like Advanced Combat Techniques
+* **Commands**: `No associated commands.`
