@@ -645,7 +645,7 @@ sqlite数据库的路径。
 * **默认值**: `System.Int32[]`
 
 ## SuperAdminChatSuffix  
-The superadmin chat suffix.
+superadmin组的聊天后缀.
 * **字段类型**: `String`
 * **默认值**: ``
 
