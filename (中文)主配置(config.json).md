@@ -650,7 +650,7 @@ The superadmin chat suffix.
 * **默认值**: ``
 
 ## SuppressPermissionFailureNotices  
-服务器是否应该抑制来自区域、出生点或服务器编辑失败的构建权限失败警告。
+是否屏蔽玩家在受保护分区、出生点执行方块修改操作时弹出的提示。
 * **字段类型**: `Boolean`
 * **默认值**: `False`
 
