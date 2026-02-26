@@ -34,6 +34,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added Coin Rain support and refactor rain logic, Meteor Showers support and `/bossdamage` command from 1.4.5 (@ACaiCat)
 - Updated bouncer for 1.4.5 (@ACaiCat)
 - Filtered `[ct:xxx]` tags from chat messages to prevent mobile client crashes. (@ACaiCat)
+- Added `/evil` command to switch the world evil. (@lost-werewolf)
 
 
 ## TShock 5.2.4
