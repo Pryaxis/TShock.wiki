@@ -19,6 +19,22 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Fixed item disappeared when hitting an ItemFrame without permission. (@ACaiCat)
 - Fixed unable to place LogicSensors (@LaoSparrow)
 - Added player ban reloading to /reload. (@Terrabade)
+- Fixed players bypassing region protection and build permissions when using Quick Stack. (@ACaiCat)
+- Fixed the inability to use sprayer-ability items in Void Bag for painting. (@ACaiCat)
+- Fixed bounds checking issues in `OnPlayerPortalTeleport`. (@ACaiCat)
+- Added player death statistics commands. (@ACaiCat)
+- Added portal validation to prevent portal exploits. (@ACaiCat)
+- Added missing `GetString` wrapper for `GroupManager`. (@ACaiCat)
+- Silent kick on invalid client connection. (@ACaiCat)
+- Fixed evil grass growth being blocked during world generation when option `Allow...Creep` is `false`. (@ACaiCat)
+- Fixed hardcore ghosts not moving move server-side. (@ACaiCat)
+- Fixed interact actions not working in the SSC server after dying without respawning in single-player mode. (@ACaiCat)
+- Added item favorited support. (@ACaiCat)
+- Updated SpawnMsg. (@ACaiCat)
+- Added Coin Rain support and refactor rain logic, Meteor Showers support and `/bossdamage` command from 1.4.5 (@ACaiCat)
+- Updated bouncer for 1.4.5 (@ACaiCat)
+- Filtered `[ct:xxx]` tags from chat messages to prevent mobile client crashes. (@ACaiCat)
+
 
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
