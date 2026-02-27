@@ -514,6 +514,10 @@ User can grow evil biome plants.
 User can change hardmode state.
 * **Commands**: `/hardmode`
 
+## tshock.world.switchevil
+User can change the world evil.
+* **Commands**: `/evil`
+
 ## tshock.world.info
 User can get the world info.
 * **Commands**: `/worldinfo`
