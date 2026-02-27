@@ -34,6 +34,8 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added Coin Rain support and refactor rain logic, Meteor Showers support and `/bossdamage` command from 1.4.5 (@ACaiCat)
 - Updated bouncer for 1.4.5 (@ACaiCat)
 - Filtered `[ct:xxx]` tags from chat messages to prevent mobile client crashes. (@ACaiCat)
+- Added several more position utilities to ``TSPlayer`` to aid with getting specific coordinates, with and without influence from mounts that change the player's hitbox. (@lost-werewolf)
+- Most teleports from commands or likewise are now aligned better thanks to the new position utilities, and several new overloads for ``TSPlayer.Teleport`` have been added. (@lost-werewolf)
 - Added `/evil` command to switch the world evil. (@lost-werewolf)
 - Players who aren't logged in won't be affected by banned item checks. (@lost-werewolf)
 - Unified the error message a player recieves when not logged in, if they are required to log in to play. (@lost-werewolf)
