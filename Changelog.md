@@ -35,6 +35,9 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Updated bouncer for 1.4.5 (@ACaiCat)
 - Filtered `[ct:xxx]` tags from chat messages to prevent mobile client crashes. (@ACaiCat)
 - Added `/evil` command to switch the world evil. (@lost-werewolf)
+- Players who aren't logged in won't be affected by banned item checks. (@lost-werewolf)
+- Unified the error message a player recieves when not logged in, if they are required to log in to play. (@lost-werewolf)
+- Pets are no longer deleted for a player who is disabled or throttled in order to prevent their client from fighting the server. (@lost-werewolf)
 
 
 ## TShock 5.2.4
