@@ -1,3 +1,209 @@
+<details>
+<summary>Table of Contents</summary>
+
+- [Packet Structure](#packet-structure)
+   * [Connect Request [1]](#connect-request-1)
+   * [Disconnect [2]](#disconnect-2)
+   * [Set User Slot [3]](#set-user-slot-3)
+   * [Player Info [4]](#player-info-4)
+   * [Player Inventory Slot [5]](#player-inventory-slot-5)
+   * [Request World Data [6]](#request-world-data-6)
+   * [World Info [7]](#world-info-7)
+   * [Request Essential Tiles [8]](#request-essential-tiles-8)
+   * [Status [9]](#status-9)
+   * [Send Section [10]](#send-section-10)
+   * [Section Tile Frame [11]](#section-tile-frame-11)
+   * [Spawn Player [12]](#spawn-player-12)
+   * [Update Player [13]](#update-player-13)
+   * [Player Active [14]](#player-active-14)
+   * [Null [15]](#null-15)
+   * [Player HP [16]](#player-hp-16)
+   * [Modify Tile [17]](#modify-tile-17)
+   * [Time [18]](#time-18)
+   * [Door Toggle [19]](#door-toggle-19)
+   * [Send Tile Square [20]](#send-tile-square-20)
+   * [Item Drop [21]](#item-drop-21)
+   * [Item Owner [22]](#item-owner-22)
+   * [NPC Update [23]](#npc-update-23)
+   * [Strike NPC with Held Item [24]](#strike-npc-with-held-item-24)
+   * [Null [25]](#null-25)
+   * [Null [26]](#null-26)
+   * [Projectile Update [27]](#projectile-update-27)
+   * [NPC Strike [28]](#npc-strike-28)
+   * [Destroy Projectile [29]](#destroy-projectile-29)
+   * [Toggle P V P [30]](#toggle-p-v-p-30)
+   * [Open Chest [31]](#open-chest-31)
+   * [Update Chest Item [32]](#update-chest-item-32)
+   * [Sync Active Chest [33]](#sync-active-chest-33)
+   * [PlaceChest [34]](#placechest-34)
+   * [Heal Effect [35]](#heal-effect-35)
+   * [Player Zone [36]](#player-zone-36)
+   * [Request Password [37]](#request-password-37)
+   * [Send Password [38]](#send-password-38)
+   * [Remove Item Owner [39]](#remove-item-owner-39)
+   * [Set Active NPC [40]](#set-active-npc-40)
+   * [Player Item Animation [41]](#player-item-animation-41)
+   * [Player Mana [42]](#player-mana-42)
+   * [Mana Effect [43]](#mana-effect-43)
+   * [Null [44]](#null-44)
+   * [Player Team [45]](#player-team-45)
+   * [Request Sign [46]](#request-sign-46)
+   * [Update Sign [47]](#update-sign-47)
+   * [Set Liquid [48]](#set-liquid-48)
+   * [Complete Connection and Spawn [49]](#complete-connection-and-spawn-49)
+   * [Update Player Buff [50]](#update-player-buff-50)
+   * [Special NPC Effect [51]](#special-npc-effect-51)
+   * [Unlock [52]](#unlock-52)
+   * [Add NPC Buff [53]](#add-npc-buff-53)
+   * [Update NPC Buff [54]](#update-npc-buff-54)
+   * [Add Player Buff [55]](#add-player-buff-55)
+   * [Update NPC Name [56]](#update-npc-name-56)
+   * [Update Good Evil [57]](#update-good-evil-57)
+   * [Play Music Item [58]](#play-music-item-58)
+   * [Hit Switch [59]](#hit-switch-59)
+   * [NPC Home Update [60]](#npc-home-update-60)
+   * [Spawn Boss Invasion [61]](#spawn-boss-invasion-61)
+   * [Player Dodge [62]](#player-dodge-62)
+   * [Paint Tile [63]](#paint-tile-63)
+   * [Paint Wall [64]](#paint-wall-64)
+   * [Player NPC Teleport [65]](#player-npc-teleport-65)
+   * [Heal Other Player [66]](#heal-other-player-66)
+   * [Null [67]](#null-67)
+   * [Client UUID [68]](#client-uuid-68)
+   * [Get Chest Name [69]](#get-chest-name-69)
+   * [Catch NPC [70]](#catch-npc-70)
+   * [Release NPC [71]](#release-npc-71)
+   * [Travelling Merchant Inventory [72]](#travelling-merchant-inventory-72)
+   * [Teleportation Potion [73]](#teleportation-potion-73)
+   * [Angler Quest [74]](#angler-quest-74)
+   * [Complete Angler Quest Today [75]](#complete-angler-quest-today-75)
+   * [Number Of Angler Quests Completed [76]](#number-of-angler-quests-completed-76)
+   * [Create Temporary Animation [77]](#create-temporary-animation-77)
+   * [Report Invasion Progress [78]](#report-invasion-progress-78)
+   * [Place Object [79]](#place-object-79)
+   * [Sync Player Chest Index [80]](#sync-player-chest-index-80)
+   * [Create Combat Text [81]](#create-combat-text-81)
+   * [Load Net Module [82]](#load-net-module-82)
+   * [NPC Kill Count [83]](#npc-kill-count-83)
+   * [Set Player Stealth [84]](#set-player-stealth-84)
+   * [Force Item Into Nearest Chest [85]](#force-item-into-nearest-chest-85)
+   * [Update Tile Entity [86]](#update-tile-entity-86)
+   * [Place Tile Entity [87]](#place-tile-entity-87)
+   * [Tweak Item [88]](#tweak-item-88)
+   * [Place Item Frame [89]](#place-item-frame-89)
+   * [Update Item Drop [90]](#update-item-drop-90)
+   * [Sync Emote Bubble [91]](#sync-emote-bubble-91)
+   * [Sync Extra Value [92]](#sync-extra-value-92)
+   * [Social Handshake [93]](#social-handshake-93)
+   * [Debug Commands [94]](#debug-commands-94)
+   * [Kill Portal [95]](#kill-portal-95)
+   * [Player Teleport Portal [96]](#player-teleport-portal-96)
+   * [Notify Player NPC Killed [97]](#notify-player-npc-killed-97)
+   * [Notify Player Of Event [98]](#notify-player-of-event-98)
+   * [Update Minion Target [99]](#update-minion-target-99)
+   * [NPC Teleport Portal [100]](#npc-teleport-portal-100)
+   * [Update Shield Strengths [101]](#update-shield-strengths-101)
+   * [Nebula Level Up [102]](#nebula-level-up-102)
+   * [Moon Lord Countdown [103]](#moon-lord-countdown-103)
+   * [NPC Shop Item [104]](#npc-shop-item-104)
+   * [Gem Lock Toggle [105]](#gem-lock-toggle-105)
+   * [Poof of Smoke [106]](#poof-of-smoke-106)
+   * [Smart Text Message [107]](#smart-text-message-107)
+   * [Wired Cannon Shot [108]](#wired-cannon-shot-108)
+   * [Mass Wire Operation [109]](#mass-wire-operation-109)
+   * [Mass Wire Operation Consume [110]](#mass-wire-operation-consume-110)
+   * [Toggle Birthday Party [111]](#toggle-birthday-party-111)
+   * [GrowFX [112]](#growfx-112)
+   * [CrystalInvasionStart [113]](#crystalinvasionstart-113)
+   * [CrystalInvasionWipeAll [114]](#crystalinvasionwipeall-114)
+   * [MinionAttackTargetUpdate [115]](#minionattacktargetupdate-115)
+   * [CrystalInvasionSendWaitTime [116]](#crystalinvasionsendwaittime-116)
+   * [PlayerHurtV2 [117]](#playerhurtv2-117)
+   * [PlayerDeathV2 [118]](#playerdeathv2-118)
+   * [CombatTextString [119]](#combattextstring-119)
+   * [Emoji [120]](#emoji-120)
+   * [TileEntity Display Doll Item Sync [121]](#tileentity-display-doll-item-sync-121)
+   * [Request TileEntity Interaction [122]](#request-tileentity-interaction-122)
+   * [Weapons Rack Try Placing [123]](#weapons-rack-try-placing-123)
+   * [TileEntity Hat Rack Item Sync [124]](#tileentity-hat-rack-item-sync-124)
+   * [Sync Tile Picking [125]](#sync-tile-picking-125)
+   * [Sync Revenge Marker [126]](#sync-revenge-marker-126)
+   * [Remove Revenge Marker [127]](#remove-revenge-marker-127)
+   * [Land Golf Ball In Cup [128]](#land-golf-ball-in-cup-128)
+   * [Finished Connecting To Server [129]](#finished-connecting-to-server-129)
+   * [Fish Out NPC [130]](#fish-out-npc-130)
+   * [Tamper With NPC [131]](#tamper-with-npc-131)
+   * [Play Legacy Sound [132]](#play-legacy-sound-132)
+   * [Food Platter Try Placing [133]](#food-platter-try-placing-133)
+   * [Update Player Luck Factors [134]](#update-player-luck-factors-134)
+   * [Dead Player [135]](#dead-player-135)
+   * [Sync Cavern Monster Type [136]](#sync-cavern-monster-type-136)
+   * [Request NPC Buff Removal [137]](#request-npc-buff-removal-137)
+   * [Client Finished Inventory Changes On This Tick [138]](#client-finished-inventory-changes-on-this-tick-138)
+   * [Set CountsAsHostForGameplay [139]](#set-countsashostforgameplay-139)
+   * [Set Misc Event Values [140]](#set-misc-event-values-140)
+   * [Request Lucy Popup [141]](#request-lucy-popup-141)
+   * [Sync Projectile Trackers [142]](#sync-projectile-trackers-142)
+   * [Crystal Invasion Requested To Skip Wait Time [143]](#crystal-invasion-requested-to-skip-wait-time-143)
+   * [Request Quest Effect [144]](#request-quest-effect-144)
+   * [Sync Items With Shimmer [145]](#sync-items-with-shimmer-145)
+   * [Shimmer Actions [146]](#shimmer-actions-146)
+   * [Sync Loadout [147]](#sync-loadout-147)
+   * [Sync Item Cannot Be Taken By Enemies [148]](#sync-item-cannot-be-taken-by-enemies-148)
+   * [TE Dead Cells Display Jar [149]](#te-dead-cells-display-jar-149)
+   * [Spectate Player [150]](#spectate-player-150)
+   * [Sync Item Despawn [151]](#sync-item-despawn-151)
+   * [Item Use Sound [152]](#item-use-sound-152)
+   * [NPC Hurt By Debuff [153]](#npc-hurt-by-debuff-153)
+   * [Ping [154]](#ping-154)
+   * [Sync Chest Size [155]](#sync-chest-size-155)
+   * [TE Leashed Entity Anchor Place Item [156]](#te-leashed-entity-anchor-place-item-156)
+   * [Team Change From UI [157]](#team-change-from-ui-157)
+   * [Extra Spawn Section Loaded [158]](#extra-spawn-section-loaded-158)
+   * [Request Section [159]](#request-section-159)
+   * [Sync Item Position [160]](#sync-item-position-160)
+   * [Host Token [161]](#host-token-161)
+- [Appendix](#appendix)
+   * [Color Structure](#color-structure)
+   * [Tile Structure](#tile-structure)
+   * [Chest Structure](#chest-structure)
+   * [Sign Structure](#sign-structure)
+   * [TileEntity Structure](#tileentity-structure)
+      + [TrainingDummy ExtraData](#trainingdummy-extradata)
+      + [ItemFrame ExtraData](#itemframe-extradata)
+      + [LogicSensor ExtraData](#logicsensor-extradata)
+      + [DisplayDoll ExtraData](#displaydoll-extradata)
+      + [WeaponsRack ExtraData](#weaponsrack-extradata)
+      + [HatRack ExtraData](#hatrack-extradata)
+      + [FoodPlatter ExtraData](#foodplatter-extradata)
+	  + [TeleportationPylon ExtraData](#teleportationpylon-extradata)
+	  + [DeadCellsDisplayJar ExtraData](#deadcellsdisplayjar-extradata)
+	  + [KiteAnchor ExtraData](#kiteanchor-extradata)
+	  + [CritterAnchor ExtraData](#critteranchor-extradata)
+   * [PlayerDeathReason](#playerdeathreason)
+   * [NetworkText](#networktext)
+   * [ParticleOrchestraSettings](#particleorchestrasettings)
+- [Net Modules](#net-modules)
+   * [Net Module Format (packet within a packet)](#net-module-format-packet-within-a-packet)
+   * [Liquid [0]](#liquid-0)
+   * [Text [1]](#text-1)
+   * [Ping [2]](#ping-2)
+   * [Ambience [3]](#ambience-3)
+   * [Bestiary [4]](#bestiary-4)
+   * [CreativePowers [5]](#creativepowers-5)
+   * [CreativeUnlocksPlayerReport [6]](#creativeunlocksplayerreport-6)
+   * [TeleportPylon [7]](#teleportpylon-7)
+   * [Particles [8]](#particles-8)
+   * [CreativePowerPermissions [9]](#creativepowerpermissions-9)
+   * [Banners [10]](#banners-10)
+   * [Crafting Requests [11]](#crafting-requests-11)
+   * [Tag Effect State [12]](#tag-effect-state-12)
+   * [Leashed Entity [13]](#leashed-entity-13)
+	   * [Leashed Kite](#leashed-kite)
+	   * [Leashed Critter](#leashed-critter)
+   * [Unbreakable Wall Scan [14]](#unbreakable-wall-scan-14)
+</details>
+
 # Packet Structure
 
 | Offset | Size | Description            | Type   | Notes                                                    |
@@ -1849,18 +2055,19 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 
 ## Tile Structure
 
-| Size | Description | Type   | Notes                                                                                                                   |
-| ---- | ----------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| 1    | Flags1      | Byte   | BitFlags: 1= Active, 2= Lighted,  4 = HasWall, 8 = HasLiquid, 16 = Wire1, 32 = HalfBrick, 64 = Actuator, 128 = Inactive |
-| 1    | Flags2      | Byte   | BitFlags: 1 = Wire2, 2 = Wire3, 4 = HasColor, 8 = HasWallColor, 16 = Slope1, 32 = Slope2, 64 = Slope3, 128 = Wire4      |
-| 1    | Color       | Byte   | Only if HasColor                                                                                                        |
-| 1    | Wall Color  | Byte   | Only if HasWallColor                                                                                                    |
-| 2    | Type        | UInt16 | Only if Active                                                                                                          |
-| 2    | FrameX      | Int16  | Only if Active && tileFrameImportant                                                                                    |
-| 2    | FrameY      | Int16  | Only if Active && tileFrameImportant                                                                                    |
-| 1    | Wall        | UInt16 | Only if HasWall                                                                                                         |
-| 1    | Liquid      | Byte   | Only if HasLiquid                                                                                                       |
-| 1    | LiquidType  | Byte   | Only if HasLiquid                                                                                                       |
+| Size | Description  | Type   | Notes                                                                                                              |
+| ---- | ------------ | ------ | ------------------------------------------------------------------------------------------------------------------ |
+| 1    | Tile Flags 1 | Byte   | BitFlags: 1= Active, 4 = HasWall, 8 = HasLiquid, 16 = Wire1, 32 = HalfBrick, 64 = Actuator, 128 = Inactive         |
+| 1    | Tile Flags 2 | Byte   | BitFlags: 1 = Wire2, 2 = Wire3, 4 = HasColor, 8 = HasWallColor, 16 = Slope1, 32 = Slope2, 64 = Slope3, 128 = Wire4 |
+| 1    | Tile Flags 3 | Byte   | BitFlags: 1 = Fullbright Block, 2 = Fullbright Wall, 4 = Invisible Block, 8 = Invisible Wall                       |
+| 1    | Color        | Byte   | Only if HasColor                                                                                                   |
+| 1    | Wall Color   | Byte   | Only if HasWallColor                                                                                               |
+| 2    | Type         | UInt16 | Only if Active                                                                                                     |
+| 2    | FrameX       | Int16  | Only if Active && tileFrameImportant                                                                               |
+| 2    | FrameY       | Int16  | Only if Active && tileFrameImportant                                                                               |
+| 1    | Wall         | UInt16 | Only if HasWall                                                                                                    |
+| 1    | Liquid       | Byte   | Only if HasLiquid                                                                                                  |
+| 1    | LiquidType   | Byte   | Only if HasLiquid                                                                                                  |
 
 ## Chest Structure
 
@@ -1913,18 +2120,23 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 
 ### DisplayDoll ExtraData
 
-| Size | Description | Type  | Notes               |
-| ---- | ----------- | ----- | ------------------- |
-| 1    | DollFlags1  | Byte  | BitFlags: 0-8 items |
-| 1    | DollFlags2  | Byte  | BitFlags: 0-8 items |
-| 2    | Item Type   | Int16 | _See note_          |
-| 1    | Item Prefix | Byte  | _See note_          |
-| 2    | Item Stack  | Int16 | _See note_          |
-| 2    | Dye Type    | Int16 | _See note_          |
-| 1    | Dye Prefix  | Byte  | _See note_          |
-| 2    | Dye Stack   | Int16 | _See note_          |
+| Size | Description      | Type  | Notes                                                                                        |
+| ---- | ---------------- | ----- | -------------------------------------------------------------------------------------------- |
+| 1    | Item Flags 1     | Byte  | BitFlags: 0-8 items in "equip" category                                                      |
+| 1    | Item Flags 2     | Byte  | BitFlags: 0-8 items in "dyes" category                                                       |
+| 1    | Pose             | Byte  | -                                                                                            |
+| 1    | Item Flags 3     | Byte  | BitFlags: 1 = "misc" item, 2 = 9th item in "equip" category, 4 = 9th item in "dyes" category |
+| 2    | Item Type        | Int16 | _See note_                                                                                   |
+| 1    | Item Prefix      | Byte  | _See note_                                                                                   |
+| 2    | Item Stack       | Int16 | _See note_                                                                                   |
+| 2    | Dye Type         | Int16 | _See note_                                                                                   |
+| 1    | Dye Prefix       | Byte  | _See note_                                                                                   |
+| 2    | Dye Stack        | Int16 | _See note_                                                                                   |
+| 2    | Misc Item Type   | Int16 | _See note_                                                                                   |
+| 1    | Misc Item Prefix | Byte  | _See note_                                                                                   |
+| 2    | Misc Item Stack  | Int16 | _See note_                                                                                   |
 
-Note: Each bit in DollFlags1 represents the presence of one item on the doll. For each item, it will loop through and read the item type, prefix, and stack. Then it will move on to the dyes and read the type, prefix, and stack for the dye items.
+Note: Each bit in Item Flags represents the presence of one item on the doll. It will loop through each item in the "equip" category, then the "dyes" category, then the "misc" category, reading the type, prefix, and stack for each corresponding item.
 
 ### WeaponsRack ExtraData
 
@@ -1956,6 +2168,35 @@ Note: Each bit in HatFlags represents the presence of one item on the hat rack. 
 | 1    | Item Prefix | Byte  | -     |
 | 2    | Item Stack  | Int16 | -     |
 
+### TeleportationPylon ExtraData
+
+No extra data for TeleportationPylon.
+
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
+
+### DeadCellsDisplayJar ExtraData
+
+| Size | Description | Type  | Notes |
+| ---- | ----------- | ----- | ----- |
+| 2    | Item Type   | Int16 | -     |
+| 1    | Item Prefix | Byte  | -     |
+| 2    | Item Stack  | Int16 | -     |
+
+### KiteAnchor ExtraData
+
+No extra data for KiteAnchor.
+
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
+
+### CrittorAnchor ExtraData
+
+No extra data for CrittorAnchor.
+
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
+
 ## PlayerDeathReason
 
 | Size | Description           | Type   | Notes                                                                                                                                                                                                                                                                                                                      |
@@ -1979,14 +2220,14 @@ Note: Each bit in HatFlags represents the presence of one item on the hat rack. 
 | 1    | SubstitutionList Length | Byte           | Only if Mode != Literal                                 |
 | ?    | SubstitutionList        | NetworkText\[] | Only if Mode != Literal                                 |
 
-## ParticleOrchestraType
+## ParticleOrchestraSettings
 
-| Size | Description        | Type    | Notes |
-| ---- | ------------------ | ------- | ----- |
-| 8    | Position           | Vector2 | -     |
-| 8    | Movement Vector    | Vector2 | -     |
-| 4    | PackedShaderIndex  | Int32   | -     |
-| 1    | Invoking Player ID | Byte    | -     |
+| Size | Description        | Type    | Notes                                       |
+| ---- | ------------------ | ------- | ------------------------------------------- |
+| 8    | Position           | Vector2 | -                                           |
+| 8    | Movement Vector    | Vector2 | -                                           |
+| 4    | Unique Info Piece  | Int32   | Data varies based on type of particle spawn |
+| 1    | Invoking Player ID | Byte    | -                                           |
 
 ---
 
@@ -2010,17 +2251,24 @@ Note: Each bit in HatFlags represents the presence of one item on the hat rack. 
 | 2    | Total changes | UInt16 | Number of times the following has been repeated. |
 | 4    | Position      | Int32  | Y is the first 2 bytes, X is the last 2 bytes.   |
 | 1    | Liquid Amount | Byte   | 0-255                                            |
-| 1    | Liquid Type   | Byte   | 1 = Water, 2 = Lava, 3 = Honey                   |
+| 1    | Liquid Type   | Byte   | 0 = Water, 1 = Lava, 2 = Honey                   |
 
 ## Text [1]
 
-### Server \<-> Client (Sync)
+### Client -> Server
+
+| Size | Description     | Type   | Notes |
+| ---- | --------------- | ------ | ----- |
+| ?    | Chat Command ID | String | -     |
+| ?    | Chat Message    | String | -     |
+
+### Server -> Client
 
 | Size | Description  | Type                        | Notes                                                                                 |
 | ---- | ------------ | --------------------------- | ------------------------------------------------------------------------------------- |
 | 1    | Author Index | Byte                        | Only 0-254 shows chat above heads. Not sent by client, client's index is used for id. |
 | ?    | Message Text | [NetworkText](#networktext) | -                                                                                     |
-| 3    | Color        | [Color](#color-structure)   | Not sent by client                                                                    |
+| 3    | Color        | [Color](#color-structure)   | -                                                                                     |
 
 ## Ping [2]
 
@@ -2044,24 +2292,13 @@ Note: Each bit in HatFlags represents the presence of one item on the hat rack. 
 
 ### Server -> Client
 
-| Size | Description        | Type   | Notes                                       |
-| ---- | ------------------ | ------ | ------------------------------------------- |
-| 1    | BestiaryUnlockType | Byte   | 0 = Kill, 1 = Sight, 2 = Chat               |
-| 2    | NPC NetID          | Int16  | -                                           |
-| 2    | Kill Count         | UInt16 | Only included if BestiaryUnlockType is Kill |
+| Size | Description        | Type                         | Notes                                       |
+| ---- | ------------------ | ---------------------------- | ------------------------------------------- |
+| 1    | BestiaryUnlockType | Byte                         | 0 = Kill, 1 = Sight, 2 = Chat               |
+| 2    | NPC NetID          | Int16                        | -                                           |
+| 2    | Kill Count         | Byte * 2 (7 Bit Encoded Int) | Only included if BestiaryUnlockType is Kill |
 
-## CreativeUnlocks [5]
-
-### Server -> Client
-
-| Size | Description                       | Type   | Notes |
-| ---- | --------------------------------- | ------ | ----- |
-| 2    | Item ID                           | Int16  | -     |
-| 2    | Sacrificed/Researched Item Amount | UInt16 | -     |
-
-Note: This does not appear to be used in code, Journey mode uses CreativeUnlocksPlayerReport instead.
-
-## CreativePowers [6]
+## CreativePowers [5]
 
 ### Server \<-> Client (Sync)
 
@@ -2083,37 +2320,37 @@ namespace Terraria.GameContent.Creative
 }
 ```
 
-## CreativeUnlocksPlayerReport [7]
+## CreativeUnlocksPlayerReport [6]
 
 ### Client -> Server
 
-| Size | Description                       | Type   | Notes                                                                                                                                                         |
-| ---- | --------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | 0                                 | Byte   | Always zero, value here was intended for other potential unlock reports. Within NetCreativePowerPermissionsModule, private const \_requestItemSacrificeId = 0 |
-| 2    | Item ID                           | UInt16 | -                                                                                                                                                             |
-| 2    | Sacrificed/Researched Item Amount | UInt16 | -                                                                                                                                                             |
+| Size | Description                       | Type   | Notes |
+| ---- | --------------------------------- | ------ | ----- |
+| 1    | Player ID                         | Byte   | -     |
+| 2    | Item ID                           | UInt16 | -     |
+| 2    | Sacrificed/Researched Item Amount | UInt16 | -     |
 
-## TeleportPylon [8]
-
-### Server \<-> Client (Sync)
-
-| Size | Description       | Type  | Notes                                                                                                                                           |
-| ---- | ----------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Pylon Packet Type | Byte  | 0 = PylonWasAdded, 1 = PylonWasRemoved, 2 = PlayerRequestsTeleport                                                                              |
-| 2    | Position X        | Int16 | -                                                                                                                                               |
-| 2    | Position Y        | Int16 | -                                                                                                                                               |
-| 1    | Pylon Type        | Byte  | 0 = SurfacePurity, 1 = Jungle, 2 = Hallow, 3 = Underground, 4 = Beach, 5 = Desert, 6 = Snow, 7 = GlowingMushroom, 8 = Victory (Universal Pylon) |
-
-## Particles [9]
+## TeleportPylon [7]
 
 ### Server \<-> Client (Sync)
 
-| Size | Description           | Type                                            | Notes                                                                                                                                                                                    |
-| ---- | --------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Particle Type         | Byte                                            | 0 = Keybrand, 1 = FlameWaders, 2 = StellarTune, 3 = WallOfFleshGoatMountFlames, 4 = BlackLightningHit, 5 = RainbowRodHit, 6 = BlackLightningSmall, 7 = StardustPunch, 8 = PrincessWeapon |
-| 21   | ParticleOrchestraType | [ParticleOrchestraType](#particleorchestratype) | -                                                                                                                                                                                        |
+| Size | Description       | Type  | Notes                                                                                                                                                                         |
+| ---- | ----------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Pylon Packet Type | Byte  | 0 = PylonWasAdded, 1 = PylonWasRemoved, 2 = PlayerRequestsTeleport                                                                                                            |
+| 2    | Position X        | Int16 | -                                                                                                                                                                             |
+| 2    | Position Y        | Int16 | -                                                                                                                                                                             |
+| 1    | Pylon Type        | Byte  | 0 = SurfacePurity, 1 = Jungle, 2 = Hallow, 3 = Underground, 4 = Beach, 5 = Desert, 6 = Snow, 7 = GlowingMushroom, 8 = Victory (Universal Pylon), 9 = Underworld, 10 = Shimmer |
 
-## CreativePowerPermissions [10]
+## Particles [8]
+
+### Server \<-> Client (Sync)
+
+| Size | Description               | Type                                                    | Notes              |
+| ---- | ------------------------- | ------------------------------------------------------- | ------------------ |
+| 1    | Particle Type             | Byte                                                    | 69 Types Available |
+| 21   | ParticleOrchestraSettings | [ParticleOrchestraSettings](#particleorchestrasettings) | -                  |
+
+## CreativePowerPermissions [9]
 
 ### Server -> Client
 
@@ -2124,3 +2361,105 @@ namespace Terraria.GameContent.Creative
 | 1    | Power Level | Byte   | 0 = LockedForEveryone, 1 = CanBeChangedByHostAlone, 2 = CanBeChangedByEveryone                                                                                                                                                                                                                                                                                                                              |
 
 Note: All powers use only `CanBeChangedByEveryone`. If the server tells the client a power has a permission other than default, it will be stopped client-side and notified in the client's localization.
+
+## Banners [10]
+
+| Size                         | Description              | Type                              | Notes                                                                                                                                |
+| ---------------------------- | ------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1                            | Message Type             | Byte                              | 0 = FullState, 1 = KillCountUpdate, 2 = ClaimCountUpdate, 3 = ClaimRequest, 4 = ClaimResponse                                        |
+| 2                            | Kill Count Length        | Int16                             | Only sent if MessageType = FullState                                                                                                 |
+| 4 * KillCountLength          | Kill Count Amount        | Int32 * KillCountLength           | Only sent if MessageType = FullState; loops through KillCountLength times to get Kill Count Amount for each position                 |
+| 2                            | Claimable Banners Length | Int16                             | Only sent if MessageType = FullState                                                                                                 |
+| 2 * Claimable Banners Length | Claimable Banners Amount | UInt16 * Claimable Banners Length | Only sent if MessageType = FullState; loops through Claimable Banners Length times to get Claimable Banners Amount for each position |
+| 2                            | Kill Count Index         | Int16                             | Only sent if MessageType = KillCountUpdate                                                                                           |
+| 4                            | Kill Count Amount        | Int32                             | Only sent if MessageType = KillCountUpdate                                                                                           |
+| 2                            | Claimable Banners Index  | Int16                             | Only sent if MessageType = ClaimCountUpdate, ClaimRequest, or ClaimResponse                                                          |
+| 2                            | Claimable Banners Amount | UInt16                            | Only sent if MessageType = ClaimCountUpdate, ClaimRequest, or ClaimResponse                                                          |
+| 1                            | Claim Granted            | Boolean                           | Only sent if MessageType = ClaimResponse                                                                                             |
+
+Note: FullState, KillCountUpdate, ClaimCountUpdate, and ClaimResponse are Server -> Client only. 
+
+## Crafting Requests [11]
+
+### Client -> Server (Request)
+
+| Size | Description              | Type                         | Notes                                  |
+| ---- | ------------------------ | ---------------------------- | -------------------------------------- |
+| 2    | Number of Required Items | Byte * 2 (7 Bit Encoded Int) | -                                      |
+| 4    | Item ID or Recipe Group  | Int32                        | Loops through Number of Required Items |
+| 2    | Stack                    | Byte * 2 (7 Bit Encoded Int) | Loops through Number of Required Items |
+| 2    | Number of Chests         | Byte * 2 (7 Bit Encoded Int) | -                                      |
+| 2    | Chest Index              | Byte * 2 (7 Bit Encoded Int) | Loops through Number of Chests         |
+
+### Server -> Client (Response)
+
+| Size | Description | Type    | Notes |
+| ---- | ----------- | ------- | ----- |
+| 1    | Approval    | Boolean | -     |
+
+## Tag Effect State [12]
+
+### Server \<-> Client (Sync)
+
+| Size | Description                 | Type  | Notes                                                                                                    |
+| ---- | --------------------------- | ----- | -------------------------------------------------------------------------------------------------------- |
+| 1    | Player ID                   | Byte  | -                                                                                                        |
+| 1    | Message Type                | Byte  | 0 = FullState, 1 = ChangeActiveEffect, 2 = ApplyTagToNPC, 3 = EnableProcOnNPC, 4 = ClearProcOnNPC        |
+| 2    | Active Effect Type          | Int16 | Only sent if MessgeType = FullState or ChangeActiveEffect                                                |
+| 1    | NPC Time Index              | Byte  | Only sent if MessgeType = FullState; Loops through TimeLeftOnNPC array                                   |
+| 4    | Time Left On NPC            | Int32 | Only sent if MessgeType = FullState; Loops through TimeLeftOnNPC array                                   |
+| 1    | Proc Time Left on NPC Index | Byte  | Only sent if MessgeType = FullState and effect includes SyncProcs; Loops through ProcTimeLeftOnNPC array |
+| 4    | Proc Time Left on NPC       | Int32 | Only sent if MessgeType = FullState and effect includes SyncProcs; Loops through ProcTimeLeftOnNPC array |
+| 1    | NPC Index                   | Byte  | Only sent if MessageType = ApplyTagToNPC, EnableProcOnNPC, or ClearProcOnNPC                             |
+
+## Leashed Entity Module [13]
+
+### Server \<-> Client (Sync)
+
+| Size | Description         | Type                         | Notes                                     |
+| ---- | ------------------- | ---------------------------- | ----------------------------------------- |
+| 1    | Message Type        | Byte                         | 0 = Remove, 1 = FullSync, 2 = PartialSync |
+| 2    | Slot                | Byte * 2 (7 Bit Encoded Int) | -                                         |
+| 2    | Type                | Byte * 2 (7 Bit Encoded Int) | Only sent if MessageType = FullSync       |
+| 2    | Anchor POS X        | Int16                        | Only sent if MessageType = FullSync       |
+| 2    | Anchor POS Y        | Int16                        | Only sent if MessageType = FullSync       |
+| ?    | Leashed Entity Data | Variable                     | See below.                                |
+
+### Leashed Kite
+
+| Size | Description  | Type                         | Notes                                       |
+| ---- | ------------ | ---------------------------- | ------------------------------------------- |
+| 2    | Proj Type    | Byte * 2 (7 Bit Encoded Int) | Only sent if Module Message Type = FullSync |
+| 4    | Position X   | Single                       | -                                           |
+| 4    | Position Y   | Single                       | -                                           |
+| 4    |              | UInt32 (PackedVector)        | Two Int16's packed into 4 bytes.            |
+| 1    | Rotation     | Byte                         | -                                           |
+| 4    | Wind Target  | Single                       | -                                           |
+| 4    | Cloud Alpha  | Single                       | -                                           |
+| 4    | Time Counter | Single                       | -                                           |
+
+### Leashed Critter
+
+Walker, Crawler, Snail, Runner, Flyer, Normal Butterfly, Empress Butterfly, Hell Butterfly, Firefly, Shimmer Fly, Dragonfly, Crawling Fly, Bird, Waterfowl, Fish, Fairy, Jumper, Water Strider
+
+| Size | Description              | Type                         | Notes                                       |
+| ---- | ------------------------ | ---------------------------- | ------------------------------------------- |
+| 2    | NPC Type                 | Byte * 2 (7 Bit Encoded Int) | Only sent if Module Message Type = FullSync |
+| 4    | Size X                   | Single                       | Only sent if Module Message Type = FullSync |
+| 4    | Size Y                   | Single                       | Only sent if Module Message Type = FullSync |
+| 4    | Position Offset          | UInt32 (PackedVector)        | Two Int16's packed into 4 bytes.            |
+| 1    | Direction                | Boolean                      | -1 or 1                                     |
+| 4    | Rand State               | UInt32                       | -                                           |
+| 2    | Wait Time                | Int16                        | -                                           |
+| 1    | State                    | Byte                         | -                                           |
+| 1    | Target Position Offset X | SByte                        | -                                           |
+| 1    | Target Position Offset Y | SByte                        | -                                           |
+
+## Unbreakable Wall Scan [14]
+
+### Server -> Client
+
+| Size | Description              | Type    | Notes |
+| ---- | ------------------------ | ------- | ----- |
+| 1    | Player ID                | Byte    | -     |
+| 1    | Inside Unbreakable Walls | Boolean | -     |
