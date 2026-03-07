@@ -40,7 +40,11 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Players who aren't logged in won't be affected by banned item checks. (@lost-werewolf)
 - Unified the error message a player recieves when not logged in, if they are required to log in to play. (@lost-werewolf)
 - Pets are no longer deleted for a player who is disabled or throttled in order to prevent their client from fighting the server. (@lost-werewolf)
-
+- Added more i18n strings. (@ACaiCat)
+- Fixed Bunny Cannon unexpected kicking player. (@ACaiCat)
+- Added getting cake from Party Girl special effect. (@ACaiCat)
+- Added region protection for chest crafting. (@ACaiCat)
+- Fixed Display Jar placement. (@ACaiCat)
 
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
