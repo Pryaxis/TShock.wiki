@@ -54,7 +54,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added docker support for i18n. (@hufang360)
 - Added improvements to save handling. (@Reisenbug)
 - Added plantera anticheat improvements. (@Reisenbug)
-- Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey)
+- Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey, @Reisenbug)
 
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
