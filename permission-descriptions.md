@@ -494,6 +494,10 @@ User can use the 'lanternsnight' subcommand of the 'worldevent' command
 User can use the 'meteor' subcommand of the 'worldevent' command
 * **Commands**: `No associated commands.`
 
+## tshock.world.events.meteorshower
+User can use the 'meteorshower' subcommand of the 'worldevent' command
+* **Commands**: `No associated commands.`
+
 ## tshock.world.events.rain
 User can use the 'rain' subcommand of the 'worldevent' command
 * **Commands**: `No associated commands.`
