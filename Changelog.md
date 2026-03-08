@@ -38,13 +38,17 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Most teleports from commands or likewise are now aligned better thanks to the new position utilities, and several new overloads for ``TSPlayer.Teleport`` have been added. (@lost-werewolf)
 - Added `/evil` command to switch the world evil. (@lost-werewolf)
 - Players who aren't logged in won't be affected by banned item checks. (@lost-werewolf)
-- Unified the error message a player recieves when not logged in, if they are required to log in to play. (@lost-werewolf)
+- Unified the error message a player receives when not logged in, if they are required to log in to play. (@lost-werewolf)
 - Pets are no longer deleted for a player who is disabled or throttled in order to prevent their client from fighting the server. (@lost-werewolf)
 - Added more i18n strings. (@ACaiCat)
 - Fixed Bunny Cannon unexpected kicking player. (@ACaiCat)
 - Added getting cake from Party Girl special effect. (@ACaiCat)
 - Added region protection for chest crafting. (@ACaiCat)
 - Fixed Display Jar placement. (@ACaiCat)
+- Reduced CPU usage when using docker with command thread enabled. (@SignatureBeef)
+- Updated to .NET 9, OTAPI static hook changes, and updated docker images. (@SignatureBeef)
+- Rewrote whitelist system to be more robust and memory efficient, supporting IP ranges. (@SakuraIsayeki)
+- Support for Terraria 1.5.5 series (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey)
 
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
