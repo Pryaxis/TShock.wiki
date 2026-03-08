@@ -48,7 +48,7 @@ Generally, TShock needs at least 1GB of memory, but alternative tile providers m
 
 ### Upgrading
 
-To upgrade TShock 5 to future versions of TShock 5, simply download the latest release, extract the archive, and then merge all of the files in the release archive with your existing installation. The `tshock` folder contains user data, and any database changes will be automatically performed to bring your server up-to-date with the latest stuff from us.
+To upgrade TShock 5 to future versions of TShock 5 and TShock 6, simply download the latest release, extract the archive, and then merge all of the files in the release archive with your existing installation. The `tshock` folder contains user data, and any database changes will be automatically performed to bring your server up-to-date with the latest stuff from us.
 
 #### Upgrading from TShock 4?
 
