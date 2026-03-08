@@ -56,6 +56,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added docker support for i18n. (@hufang360)
 - Added improvements to save handling. (@Reisenbug)
 - Added plantera anticheat improvements. (@Reisenbug)
+- Added translations from Crowdin contributors, including Cai233, Hyuuh, "TerrariaOficial ES", pacenadhif778, Row39, stardreamXM, SGKoishi, THEXN (肝帝熙恩), endsybtw (end.syy)! Thank you so much for your hard work!
 - Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey, @Reisenbug)
 
 ## TShock 5.2.4
