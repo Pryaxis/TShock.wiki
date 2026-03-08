@@ -3,6 +3,11 @@ Enable server side characters, causing client data to be saved on the server ins
 * **Field type**: `Boolean`
 * **Default**: `False`
 
+## KeepPlayerAppearance  
+If players should keep their local character appearance in SSC.
+* **Field type**: `Boolean`
+* **Default**: `False`
+
 ## LogonDiscardThreshold  
 Time, in milliseconds, to disallow discarding items after logging in when ServerSideCharacters is ON.
 * **Field type**: `Int32`
