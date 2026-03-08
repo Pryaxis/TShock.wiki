@@ -3,6 +3,11 @@
 * **字段类型**: `Boolean`
 * **默认值**: `False`
 
+## KeepPlayerAppearance  
+SSC 模式下玩家角色外貌是否同步本地更新
+* **字段类型**: `Boolean`
+* **默认值**: `False`
+
 ## LogonDiscardThreshold  
 当启用“服务器端角色”（ServerSideCharacters）功能时，登录后禁止丢弃物品的时间（以毫秒为单位）。
 * **字段类型**: `Int32`
