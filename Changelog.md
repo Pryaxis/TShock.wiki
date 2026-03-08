@@ -45,7 +45,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added getting cake from Party Girl special effect. (@ACaiCat)
 - Added region protection for chest crafting. (@ACaiCat)
 - Fixed Display Jar placement. (@ACaiCat)
-- Reduced CPU usage when using docker with command thread enabled. (@SignatureBeef)
+- Reduced CPU usage when using docker when stdin is not available. (@SignatureBeef)
 - Updated to .NET 9, OTAPI static hook changes, and updated docker images. (@SignatureBeef)
 - Rewrote whitelist system to be more robust and memory efficient, supporting IP ranges. (@SakuraIsayeki)
 - Set Max chat length adjusted to 2000. (@lost-werewolf)
