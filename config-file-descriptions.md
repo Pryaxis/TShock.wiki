@@ -385,6 +385,11 @@ The maximum HP a player can have, before equipment buffs.
 * **Field type**: `Int32`
 * **Default**: `500`
 
+## MaximumChatMessageLength  
+The maximum allowed length for chat messages. Range: 250-2000.
+* **Field type**: `Int32`
+* **Default**: `500`
+
 ## MaximumLoginAttempts  
 Number of failed login attempts before kicking the player.
 * **Field type**: `Int32`
@@ -671,6 +676,11 @@ Disables a player if this number of tiles is painted within 1 second.
 Disables a player and reverts their actions if this number of tile places is exceeded within 1 second.
 * **Field type**: `Int32`
 * **Default**: `32`
+
+## TruncateExcessiveChatMessages  
+Whether or not to  truncate a chat message if its length exceeds the value of `MaximumChatMessageLength`.
+* **Field type**: `Boolean`
+* **Default**: `False`
 
 ## UseServerName  
 Whether or not to use ServerName in place of the world name.
