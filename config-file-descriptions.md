@@ -315,11 +315,6 @@ The equation for calculating invasion size is 100 + (multiplier * (number of act
 * **Field type**: `Int32`
 * **Default**: `1`
 
-## KeepPlayerAppearance  
-Should players keep their local character appearance in SSC.
-* **Field type**: `Boolean`
-* **Default**: `False`
-
 ## KickEmptyUUID  
 Kick clients that don't send their UUID to the server.
 * **Field type**: `Boolean`
