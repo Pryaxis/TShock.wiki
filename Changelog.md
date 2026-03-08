@@ -48,7 +48,7 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Reduced CPU usage when using docker with command thread enabled. (@SignatureBeef)
 - Updated to .NET 9, OTAPI static hook changes, and updated docker images. (@SignatureBeef)
 - Rewrote whitelist system to be more robust and memory efficient, supporting IP ranges. (@SakuraIsayeki)
-- Support for Terraria 1.5.5 series (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey)
+- Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey)
 
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
