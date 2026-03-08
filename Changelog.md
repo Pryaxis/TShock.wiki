@@ -59,6 +59,8 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Added translations from Crowdin contributors, including Cai233, Hyuuh, "TerrariaOficial ES", pacenadhif778, Row39, stardreamXM, SGKoishi, THEXN (肝帝熙恩), endsybtw (end.syy)! Thank you so much for your hard work!
 - Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey, @Reisenbug)
 
+<img width="1051" height="961" alt="Screenshot_20260308_164434" src="https://github.com/user-attachments/assets/939e9e75-41d9-4a22-9525-287e67271b10" />
+
 ## TShock 5.2.4
 * Deleted `tsCharacter` table will no longer result in empty inventory, but starter ones. (@sgkoishi)
 * [World-based permanent boosters](https://terraria.wiki.gg/wiki/Consumables#Permanent_boosters) like [`Advanced Combat Techniques`](https://terraria.wiki.gg/wiki/Advanced_Combat_Techniques) and [`Peddler's Satchel`](https://terraria.wiki.gg/wiki/Peddler%27s_Satchel) requires their corresponding permission instead of `summonboss`. (@sgkoishi)
