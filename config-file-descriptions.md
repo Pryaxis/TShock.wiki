@@ -13,6 +13,11 @@ Allows the crimson to spread when a world is in hardmode.
 * **Field type**: `Boolean`
 * **Default**: `True`
 
+## AllowCtTag  
+Allows players to use [ct:] tags in chat. Note: invalid [ct:] tags can crash mobile clients.
+* **Field type**: `Boolean`
+* **Default**: `False`
+
 ## AllowCutTilesAndBreakables  
 Allows players to break temporary tiles (grass, pots, etc) where they cannot usually build.
 * **Field type**: `Boolean`
