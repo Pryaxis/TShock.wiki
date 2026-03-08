@@ -1,4 +1,4 @@
-- 有`*`标记的表示描述有问题在本文档已修正。有`x`标记的表示无法正常使用。
+- 有`*`标记的表示描述有问题在本文档已修正。有`x`标记的表示无法正常使用。（已弃用）表示已经删除功能
 
 ## AllowAllowedGroupsToSpawnBannedItems  
 即使设置了 PreventBannedItemSpawn 为 true，也允许“禁止物品允许列表中的组”生成禁止物品。
@@ -14,6 +14,11 @@
 允许猩红蔓延。`*`
 * **字段类型**: `Boolean`
 * **默认值**: `True`
+
+## AllowCtTag  
+允许玩家在聊天中使用 [ct:] 标签。注意：错误的 [ct:] 标签可能导致移动端客户端崩溃
+* **字段类型**: `Boolean`
+* **默认值**: `False`
 
 ## AllowCutTilesAndBreakables  
 允许玩家在通常无法建造的地方破坏临时方块（草、罐子等）。`x`
@@ -139,7 +144,7 @@
 ## DefaultRegistrationGroupName  
 新注册用户默认的组名
 * **字段类型**: `String`
-* **默认值**: `默认值`
+* **默认值**: `default`
 
 ## DefaultSpawnRate  
 波次之间的延迟。值越低，怪物越多（刷怪速率）。
@@ -277,7 +282,7 @@
 * **默认值**: `Death results in a kick`
 
 ## HardcoreOnly  
-防止硬核模式玩家连接游戏。
+防止非硬核模式玩家连接游戏。
 * **字段类型**: `Boolean`
 * **默认值**: `False`
 
@@ -387,6 +392,11 @@
 * **字段类型**: `Int32`
 * **默认值**: `500`
 
+## MaximumChatMessageLength  
+聊天消息的最大允许长度。范围：250-2000
+* **字段类型**: `Int32`
+* **默认值**: `500`
+
 ## MaximumLoginAttempts  
 踢出玩家之前的失败登录尝试次数。
 * **字段类型**: `Int32`
@@ -419,7 +429,7 @@
 * **默认值**: `Death results in a ban`
 
 ## MediumcoreKickReason  
-中核模式玩家死亡被踢出时显示的被封禁原因。
+中核模式玩家死亡被踢出时显示的被踢出原因。
 * **字段类型**: `String`
 * **默认值**: `Death results in a kick`
 
@@ -638,9 +648,7 @@ sqlite数据库的路径。
 * **默认值**: `(Super Admin) `
 
 ## SuperAdminChatRGB  
-超级管理员组的聊天颜色。
-#.#.# = 红/绿/蓝 
-最大值：255
+超级管理员组的聊天颜色。#.#.# = 红/蓝/绿 最大值：255
 * **字段类型**: `Int32[]`
 * **默认值**: `System.Int32[]`
 
@@ -673,6 +681,11 @@ superadmin组的聊天后缀.
 如果在1秒内方块放置次数超过此数值，则禁用玩家并回滚其操作。
 * **字段类型**: `Int32`
 * **默认值**: `32`
+
+## TruncateExcessiveChatMessages  
+若聊天消息长度超过 MaximumChatMessageLength 的设定值，是否截断该消息后发送
+* **字段类型**: `Boolean`
+* **默认值**: `False`
 
 ## UseServerName  
 是否使用服务器名称（ServerName）替代世界名称。
