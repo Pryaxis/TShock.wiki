@@ -48,6 +48,12 @@ Use past tense when adding new entries; sign your name off when you add or chang
 - Reduced CPU usage when using docker with command thread enabled. (@SignatureBeef)
 - Updated to .NET 9, OTAPI static hook changes, and updated docker images. (@SignatureBeef)
 - Rewrote whitelist system to be more robust and memory efficient, supporting IP ranges. (@SakuraIsayeki)
+- Set Max chat length adjusted to 2000. (@lost-werewolf)
+- Added support for initializing characters with prior appearance with SSC. (@lost-werewolf)
+- Added various peformance improvements. (@Xekep)
+- Added docker support for i18n. (@hufang360)
+- Added improvements to save handling. (@Reisenbug)
+- Added plantera anticheat improvements. (@Reisenbug)
 - Added support for Terraria 1.5.5 series. (@Arthri, @lost-werewolf, @SignatureBeef, @ACaiCat, @QuiCM, @ZakFahey)
 
 ## TShock 5.2.4
