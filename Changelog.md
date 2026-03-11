@@ -14,7 +14,12 @@ Use past tense when adding new entries; sign your name off when you add or chang
   * Do not forget to sign every line you change with your name. (@hakusaro)
   * If there is no section called "Upcoming changes" below this line, please add one with `## Upcoming changes` as the first line, and then a bulleted item directly after with the first change. -->
 
-## Upcoming changes
+## Upcoming
+
+## TShock 6.1.0
+- Upgraded to OTAPI 3.3.11 for Terraria 1.4.5.6. (@SignatureBeef)
+- Fixed an issue allowing UUIDs to be modified after connection. (@lost-werewolf)
+- Updated translations (Crowdin user [zyrafaq](https://crowdin.com/profile/zyrafaq)) for Polish.
 
 ## TShock 6
 - Added support for PostgreSQL as a database option. (@SakuraIsayeki)
