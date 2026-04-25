@@ -23,7 +23,7 @@ A historical list of plugins is available on [the old repository](https://github
     * The satellite tool SourceGen is a simple generator helps the development.
 * [SmartRegions](https://github.com/ZakFahey/SmartRegions) by [GameRoom](https://github.com/ZakFahey)
   * This plugin allows you to execute an arbitrary command for a player when they enter a region. You could use this to set a player's team, heal them, give them items, or whatever else you want.
-* [BackTP](https://github.com/Ramiro-9/BackTP) by Ramiro
+* [BackTP](https://github.com/Ramiro-9/BackTP) by [Ramiro](https://github.com/Ramiro-9)
   * Saves your position before a teleport and lets you return with /back.
   * Tested on TShock 6.1.0.
 
