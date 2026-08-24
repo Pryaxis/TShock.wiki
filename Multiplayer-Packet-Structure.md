@@ -1,3 +1,5 @@
+`Updated as of Terraria v1.4.5.8`
+
 <details>
 <summary>Table of Contents</summary>
 
@@ -163,6 +165,7 @@
    * [Request Section [159]](#request-section-159)
    * [Sync Item Position [160]](#sync-item-position-160)
    * [Host Token [161]](#host-token-161)
+   * [Damage NPC Ack [162]](#damage-npc-ack-162)
 - [Appendix](#appendix)
    * [Color Structure](#color-structure)
    * [Tile Structure](#tile-structure)
@@ -361,7 +364,7 @@
 | 1    | Event Info 8                      | Byte    | BitFlags: 1 = 10th Anniversary Worlds, 2 = Don't Starve World, 4 = Downed Deer Clops, 8 = Not The Bees World, 16 = Remix World, 32 = Unlocked Slime Blue Spawn, 64 = Combat Book Volume Two Was Used, 128 = Peddler's Satchel Was Used                                        |
 | 1    | Event Info 9                      | Byte    | BitFlags: 1 = Unlocked Slime Green Spawn, 2 = Unlocked Slime Old Spawn, 4 = Unlocked Slime Purple Spawn, 8 = Unlocked Slime Rainbow Spawn, 16 = Unlocked Slime Red Spawn, 32 = Unlocked Slime Yellow Spawn, 64 = Unlocked Slime Copper Spawn, 128 = Fast Forward Time To Dusk |
 | 1    | Event Info 10                     | Byte    | BitFlags: 1 = No Traps World, 2 = Zenith World, 4 = Unlocked Truffle Spawn, 8 = Vampire Seed, 16 = Infected Seed, 32 = Team-Based Spawn Seed, 64 = Sky Block World, 128 = Dual Dungeons Seed                                                                                  |
-| 1    | Skyblock Info                     | Byte    | BitFlags: 1 = Low Tiles                                                                                                                                                                                                                                                       |
+| 1    | Event Info 11                     | Byte    | BitFlags: 1 = Low Tiles, 2 = Force Halloween Forever, 4 = Force XMas Forever, 8 = More Lightning Seed, 16 = No Lightning Seed                                                                                                                                                 |
 | 1    | Sundial Cooldown                  | Byte    | -                                                                                                                                                                                                                                                                             |
 | 1    | Moondial Cooldown                 | Byte    | -                                                                                                                                                                                                                                                                             |
 | 2    | Copper Ore Tier                   | Int16   | Tile ID 7 or 166                                                                                                                                                                                                                                                              |
@@ -377,6 +380,8 @@
 | 1    | Number of Team-Based Spawn Points | Byte    | Used for team-based spawn points                                                                                                                                                                                                                                              |
 | 2    | Team-Based Spawn Point X          | Int16   | Team-Based Spawn Points X & Y are repeated based on "Number of Team-Based Spawn Points" above, if any                                                                                                                                                                         |
 | 2    | Team-Based Spawn Point Y          | Int16   | Team-Based Spawn Points X & Y are repeated based on "Number of Team-Based Spawn Points" above, if any                                                                                                                                                                         |
+| 2    | Dungeon X                         | Int16   |                                                                                                                                                                                                                                                                               |
+| 2    | Dungeon Y                         | Int16   |                                                                                                                                                                                                                                                                               |
 
 ## Request Essential Tiles [8]
 
@@ -451,25 +456,25 @@ This packet is used once in the connecting phase and does the following:
 
 ### Server \<-> Client (Sync)
 
-| Size | Description         | Type   | Notes                                                                                                                                                                               |
-| ---- | ------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Player ID           | Byte   | -                                                                                                                                                                                   |
-| 1    | Control             | Byte   | BitFlags: 1 = ControlUp, 2 = ControlDown, 4 = ControlLeft, 8 = ControlRight, 16 = ControlJump, 32 = ControlUseItem, 64 = Direction                                                  |
-| 1    | Info 1              | Byte   | BitFlags: 1 = Pulley Enabled, 2 = Direction, 4 = UpdateVelocity, 8 = VortexStealthActive, 16 = GravityDirection, 32 = ShieldRaised, 64 = Ghost, 128 = SetMount                      |
-| 1    | Info 2              | Byte   | BitFlags: 1 = HoveringUp, 2 = VoidVaultEnabled, 4 = Sitting, 8 = DownedDD2Event, 16 = IsPettingAnimal, 32 = IsPettingSmallAnimal, 64 = UsedPotionofReturn, 128 = HoveringDown       |
-| 1    | Info 3              | Byte   | BitFlags: 1 = PlayerSleeping, 2 = AutoReuseAllWeapons, 4 = ControlDownHold, 8 = IsOperatingAnotherEntity, 16 = ControlUseTile, 32 = NetCameraTarget, 64 = LastItemUseAttemptSuccess |
-| 1    | Selected Item       | Byte   | -                                                                                                                                                                                   |
-| 4    | Position X          | Single | -                                                                                                                                                                                   |
-| 4    | Position Y          | Single | -                                                                                                                                                                                   |
-| 4    | Velocity X          | Single | Only sent if UpdateVelocity flag is true                                                                                                                                            |
-| 4    | Velocity Y          | Single | Only sent if UpdateVelocity flag is true                                                                                                                                            |
-| 2    | Mount ID            | UInt16 | Only sent if SetMount flag is true                                                                                                                                                  |
-| 4    | Original Position X | Single | Original Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                |
-| 4    | Original Position Y | Single | Original Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                |
-| 4    | Home Position X     | Single | Home Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                    |
-| 4    | Home Position Y     | Single | Home Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                    |
-| 4    | Camera Target X     | Single | Only sent if NetCameraTarget flag is true                                                                                                                                           |
-| 4    | Camera Target Y     | Single | Only sent if NetCameraTarget flag is true                                                                                                                                           |
+| Size | Description         | Type   | Notes                                                                                                                                                                                                              |
+| ---- | ------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Player ID           | Byte   | -                                                                                                                                                                                                                  |
+| 1    | Control             | Byte   | BitFlags: 1 = ControlUp, 2 = ControlDown, 4 = ControlLeft, 8 = ControlRight, 16 = ControlJump, 32 = ControlUseItem, 64 = Direction, 128 = ControlDash                                                              |
+| 1    | Info 1              | Byte   | BitFlags: 1 = Pulley Enabled, 2 = Direction, 4 = UpdateVelocity, 8 = VortexStealthActive, 16 = GravityDirection, 32 = ShieldRaised, 64 = Ghost, 128 = SetMount                                                     |
+| 1    | Info 2              | Byte   | BitFlags: 1 = HoveringUp, 2 = VoidVaultEnabled, 4 = Sitting, 8 = DownedDD2Event, 16 = IsPettingAnimal, 32 = IsPettingSmallAnimal, 64 = UsedPotionofReturn, 128 = HoveringDown                                      |
+| 1    | Info 3              | Byte   | BitFlags: 1 = PlayerSleeping, 2 = AutoReuseAllWeapons, 4 = ControlDownHold, 8 = IsOperatingAnotherEntity, 16 = ControlUseTile, 32 = NetCameraTarget, 64 = LastItemUseAttemptSuccess, 128 = AccSnappingStoneLightUp |
+| 1    | Selected Item       | Byte   | -                                                                                                                                                                                                                  |
+| 4    | Position X          | Single | -                                                                                                                                                                                                                  |
+| 4    | Position Y          | Single | -                                                                                                                                                                                                                  |
+| 4    | Velocity X          | Single | Only sent if UpdateVelocity flag is true                                                                                                                                                                           |
+| 4    | Velocity Y          | Single | Only sent if UpdateVelocity flag is true                                                                                                                                                                           |
+| 2    | Mount ID            | UInt16 | Only sent if SetMount flag is true                                                                                                                                                                                 |
+| 4    | Original Position X | Single | Original Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                                               |
+| 4    | Original Position Y | Single | Original Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                                               |
+| 4    | Home Position X     | Single | Home Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                                                   |
+| 4    | Home Position Y     | Single | Home Position for Potion of Return, only sent if UsedPotionofReturn flag is true                                                                                                                                   |
+| 4    | Camera Target X     | Single | Only sent if NetCameraTarget flag is true                                                                                                                                                                          |
+| 4    | Camera Target Y     | Single | Only sent if NetCameraTarget flag is true                                                                                                                                                                          |
 
 ## Player Active [14]
 
@@ -548,28 +553,34 @@ This packet is used once in the connecting phase and does the following:
 
 ### Server \<-> Client (Sync)
 
-| Size | Description | Type   | Notes                                                                |
-| ---- | ----------- | ------ | -------------------------------------------------------------------- |
-| 2    | Item ID     | Int16  | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
-| 4    | Position X  | Single | -                                                                    |
-| 4    | Position Y  | Single | -                                                                    |
-| 4    | Velocity X  | Single | -                                                                    |
-| 4    | Velocity Y  | Single | -                                                                    |
-| 2    | Stack       | Int16  | -                                                                    |
-| 1    | Prefix      | Byte   | -                                                                    |
-| 1    | NoDelay     | Byte   | If 0 then ownIgnore = 0 and ownTime = 100                            |
-| 2    | Item Net ID | Int16  | -                                                                    |
+| Size | Description           | Type    | Notes                                                                |
+| ---- | --------------------- | ------- | -------------------------------------------------------------------- |
+| 2    | Item ID               | Int16   | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
+| 4    | Position X            | Single  | -                                                                    |
+| 4    | Position Y            | Single  | -                                                                    |
+| 4    | Velocity X            | Single  | -                                                                    |
+| 4    | Velocity Y            | Single  | -                                                                    |
+| 2    | Stack                 | Int16   | -                                                                    |
+| 1    | Prefix                | Byte    | -                                                                    |
+| 1    | Flags                 | Byte    | 4 = Shimmered, 8 = Enemy Grab Delay Time                             |
+| 2    | Item NetID            | Int16   | -                                                                    |
+| 1    | Shimmered             | Boolean | Only sent if Shimmered flag is true                                  |
+| 1    | Shimmer Time          | Single  | Only sent if Shimmered flag is true                                  |
+| 1    | Enemy Grab Delay Time | Byte    | Only sent if Enemy Grab Delay Time flag is true                      |
 
 ## Item Owner [22]
 
-### Server \<-> Client (Sync)
+### Server \-> Client
 
-| Size | Description | Type   | Notes |
-| ---- | ----------- | ------ | ----- |
-| 2    | Item ID     | Int16  | -     |
-| 1    | Player ID   | Byte   | -     |
-| 4    | Position X  | Single | -     |
-| 4    | Position Y  | Single | -     |
+| Size | Description              | Type                         | Notes |
+| ---- | ------------------------ | ---------------------------- | ----- |
+| 2    | Item Index               | Int16                        | -     |
+| 1    | Player ID                | Byte                         | -     |
+| 2    | Time to Keep Reservation | Byte * 2 (7 Bit Encoded Int) | -     |
+| 1    | Grab Delay Player        | Byte                         | -     |
+| 2    | Grab Delay Time          | Byte * 2 (7 Bit Encoded Int) | -     |
+| 4    | Position X               | Single                       | -     |
+| 4    | Position Y               | Single                       | -     |
 
 ## NPC Update [23]
 
@@ -577,7 +588,8 @@ This packet is used once in the connecting phase and does the following:
 
 | Size | Description                                 | Type      | Notes                                                                                                                      |
 | ---- | ------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 2    | NPC ID                                      | Int16     | -                                                                                                                          |
+| 1    | NPC ID                                      | Byte      | -                                                                                                                          |
+| 1    | NPC Generation                              | Byte      | -                                                                                                                          |
 | 4    | Position X                                  | Single    | -                                                                                                                          |
 | 4    | Position Y                                  | Single    | -                                                                                                                          |
 | 4    | Velocity X                                  | Single    | -                                                                                                                          |
@@ -597,12 +609,10 @@ This packet is used once in the connecting phase and does the following:
 
 ## Strike NPC with Held Item [24]
 
-### Server \<-> Client (Sync)
+### Never sent
 
-| Size | Description | Type  | Notes |
-| ---- | ----------- | ----- | ----- |
-| 2    | NPC ID      | Int16 | -     |
-| 1    | Player ID   | Byte  | -     |
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
 
 ## Null [25]
 
@@ -622,37 +632,36 @@ This packet is used once in the connecting phase and does the following:
 
 ### Server \<-> Client (Sync)
 
-| Size | Description         | Type   | Notes                                                                                                                                     |
-| ---- | ------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 2    | Projectile ID       | Int16  | -                                                                                                                                         |
-| 4    | Position X          | Single | -                                                                                                                                         |
-| 4    | Position Y          | Single | -                                                                                                                                         |
-| 4    | Velocity X          | Single | -                                                                                                                                         |
-| 4    | Velocity Y          | Single | -                                                                                                                                         |
-| 1    | Owner               | Byte   | Player ID                                                                                                                                 |
-| 2    | Type                | Int16  | -                                                                                                                                         |
-| 1    | ProjFlags           | Byte   | BitFlags: 1 = AI[0], 2 = AI[1], 4 = ProjFlags2, 8 = BannerIdToRespondTo, 16 = Damage, 32 = Knockback, 64 = OriginalDamage, 128 = ProjUUID |
-| 1    | ProjFlags2          | Byte   | BitFlags: 1 = AI[2], Only sent if ProjFlags2 flag is true                                                                                 |
-| 4    | AI 0                | Single | Only sent if AI[0] flag is true                                                                                                           |
-| 4    | AI 1                | Single | Only sent if AI[1] flag is true                                                                                                           |
-| 2    | BannerIdToRespondTo | UInt16 | Only sent if BannerIdToRespondTo flag is true                                                                                             |
-| 2    | Damage              | Int16  | Only sent if Damage flag is true                                                                                                          |
-| 4    | Knockback           | Single | Only sent if Knockback flag is true                                                                                                       |
-| 2    | Original Damage     | Int16  | Only sent if OriginalDamage flag is true                                                                                                  |
-| 2    | Proj UUID           | Int16  | Only sent if ProjUUID flag is true                                                                                                        |
-| 4    | AI 2                | Single | Only sent if AI[2] flag is true                                                                                                           |
+| Size | Description         | Type   | Notes                                                                                                                     |
+| ---- | ------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------- |
+| 4    | ProjectileKey       | Int32  | (Spawner, Index, Generation)                                                                                              |
+| 4    | Position X          | Single | -                                                                                                                         |
+| 4    | Position Y          | Single | -                                                                                                                         |
+| 4    | Velocity X          | Single | -                                                                                                                         |
+| 4    | Velocity Y          | Single | -                                                                                                                         |
+| 2    | Type                | Int16  | -                                                                                                                         |
+| 1    | ProjFlags1          | Byte   | BitFlags: 1 = AI[0], 2 = AI[1], 4 = ProjFlags2, 8 = BannerIdToRespondTo, 16 = Damage, 32 = Knockback, 64 = OriginalDamage |
+| 1    | ProjFlags2          | Byte   | BitFlags: 1 = AI[2], Only sent if ProjFlags2 flag is true                                                                 |
+| 4    | AI 0                | Single | Only sent if AI[0] flag is true                                                                                           |
+| 4    | AI 1                | Single | Only sent if AI[1] flag is true                                                                                           |
+| 2    | BannerIdToRespondTo | UInt16 | Only sent if BannerIdToRespondTo flag is true                                                                             |
+| 2    | Damage              | Int16  | Only sent if Damage flag is true                                                                                          |
+| 4    | Knockback           | Single | Only sent if Knockback flag is true                                                                                       |
+| 2    | Original Damage     | Int16  | Only sent if OriginalDamage flag is true                                                                                  |
+| 4    | AI 2                | Single | Only sent if AI[2] flag is true                                                                                           |
 
 ## NPC Strike [28]
 
 ### Server \<-> Client (Sync)
 
-| Size | Description   | Type   | Notes      |
-| ---- | ------------- | ------ | ---------- |
-| 2    | NPC ID        | Int16  | -          |
-| 2    | Damage        | Int16  | \-1 = Kill |
-| 4    | Knockback     | Single | -          |
-| 1    | Hit Direction | Byte   | -          |
-| 1    | Crit          | Byte   | -          |
+| Size | Description    | Type   | Notes      |
+| ---- | -------------- | ------ | ---------- |
+| 1    | NPC ID         | Byte   | -          |
+| 1    | NPC Generation | Byte   | -          |
+| 2    | Damage         | Int16  | \-1 = Kill |
+| 4    | Knockback      | Single | -          |
+| 1    | Hit Direction  | Byte   | -          |
+| 1    | Crit           | Byte   | -          |
 
 ## Destroy Projectile [29]
 
@@ -763,9 +772,10 @@ It should be noted that this packet is _not_ sent when you open a regular chest.
 
 ### Server -> Client
 
-| Size | Description | Type  | Notes |
-| ---- | ----------- | ----- | ----- |
-| 2    | Item Index  | Int16 | -     |
+| Size | Description            | Type    | Notes |
+| ---- | ---------------------- | ------- | ----- |
+| 2    | Item Index             | Int16   | -     |
+| 1    | Force Assign to Server | Boolean | -     |
 
 ## Set Active NPC [40]
 
@@ -1281,17 +1291,20 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 
 ### Server \<-> Client (Sync)
 
-| Size | Description | Type   | Notes                                                                |
-| ---- | ----------- | ------ | -------------------------------------------------------------------- |
-| 2    | Item ID     | Int16  | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
-| 4    | Position X  | Single | -                                                                    |
-| 4    | Position Y  | Single | -                                                                    |
-| 4    | Velocity X  | Single | -                                                                    |
-| 4    | Velocity Y  | Single | -                                                                    |
-| 2    | Stack       | Int16  | -                                                                    |
-| 1    | Prefix      | Byte   | -                                                                    |
-| 1    | NoDelay     | Byte   | If 0 then ownIgnore = 0 and ownTime = 100                            |
-| 2    | Item Net ID | Int16  | -                                                                    |
+| Size | Description           | Type    | Notes                                                                |
+| ---- | --------------------- | ------- | -------------------------------------------------------------------- |
+| 2    | Item ID               | Int16   | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
+| 4    | Position X            | Single  | -                                                                    |
+| 4    | Position Y            | Single  | -                                                                    |
+| 4    | Velocity X            | Single  | -                                                                    |
+| 4    | Velocity Y            | Single  | -                                                                    |
+| 2    | Stack                 | Int16   | -                                                                    |
+| 1    | Prefix                | Byte    | -                                                                    |
+| 1    | Flags                 | Byte    | 4 = Shimmered, 8 = Enemy Grab Delay Time                             |
+| 2    | Item NetID            | Int16   | -                                                                    |
+| 1    | Shimmered             | Boolean | Only sent if Shimmered flag is true                                  |
+| 1    | Shimmer Time          | Single  | Only sent if Shimmered flag is true                                  |
+| 1    | Enemy Grab Delay Time | Byte    | Only sent if Enemy Grab Delay Time flag is true                      |
 
 ## Sync Emote Bubble [91]
 
@@ -1328,12 +1341,12 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 
 ### Not sent
 
-| Size | Description  | Type   | Notes                            |
-| ---- | ------------ | ------ | -------------------------------- |
-| ?    | Command      | String | "/showdebug" or "/setserverping" |
-| 4    | -            | Int32  | Always "0"                       |
-| 4    | Command Data | Single | Sets debug options               |
-| 4    | -            | Single | -                                |
+| Size | Description   | Type   | Notes                                                                                                           |
+| ---- | ------------- | ------ | --------------------------------------------------------------------------------------------------------------- |
+| ?    | Command       | String | "/showdebug", "/raindomizeprojslots", "/setserverping", "/quickload-clientprobe", "/quickload-clientresp [...]" |
+| 4    | Remote Client | Int32  |                                                                                                                 |
+| 4    | Command Data  | Single | Sets debug options                                                                                              |
+| 4    | -             | Single | -                                                                                                               |
 
 ## Kill Portal [95]
 
@@ -1869,21 +1882,11 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 
 ## Sync Items With Shimmer [145]
 
-### Server \<-> Client (Sync)
+### Not Sent
 
-| Size | Description  | Type    | Notes                                                                |
-| ---- | ------------ | ------- | -------------------------------------------------------------------- |
-| 2    | Item ID      | Int16   | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
-| 4    | Position X   | Single  | -                                                                    |
-| 4    | Position Y   | Single  | -                                                                    |
-| 4    | Velocity X   | Single  | -                                                                    |
-| 4    | Velocity Y   | Single  | -                                                                    |
-| 2    | Stack        | Int16   | -                                                                    |
-| 1    | Prefix       | Byte    | -                                                                    |
-| 1    | NoDelay      | Byte    | If 0 then ownIgnore = 0 and ownTime = 100                            |
-| 2    | Item Net ID  | Int16   | -                                                                    |
-| 1    | Shimmered    | Boolean | -                                                                    |
-| 4    | Shimmer Time | Single  | -                                                                    |
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
+
 
 ## Shimmer Actions [146]
 
@@ -1910,20 +1913,10 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 
 ## Sync Item Cannot Be Taken By Enemies [148]
 
-### Server \<-> Client (Sync)
+### Not Sent
 
-| Size | Description                                  | Type   | Notes                                                                |
-| ---- | -------------------------------------------- | ------ | -------------------------------------------------------------------- |
-| 2    | Item ID                                      | Int16  | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
-| 4    | Position X                                   | Single | -                                                                    |
-| 4    | Position Y                                   | Single | -                                                                    |
-| 4    | Velocity X                                   | Single | -                                                                    |
-| 4    | Velocity Y                                   | Single | -                                                                    |
-| 2    | Stack                                        | Int16  | -                                                                    |
-| 1    | Prefix                                       | Byte   | -                                                                    |
-| 1    | NoDelay                                      | Byte   | If 0 then ownIgnore = 0 and ownTime = 100                            |
-| 2    | Item Net ID                                  | Int16  | -                                                                    |
-| 1    | timeLeftInWhichTheItemCannotBeTakenByEnemies | Byte   | -                                                                    |
+| Size | Description | Type | Notes |
+| ---- | ----------- | ---- | ----- |
 
 ## TE Dead Cells Display Jar [149]
 
@@ -2040,6 +2033,13 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 | Size | Description | Type   | Notes |
 | ---- | ----------- | ------ | ----- |
 | ?    | Host Token  | String | -     |
+
+## Damage NPC Ack [162]
+
+### Server -> Client
+
+| Size | Description | Type   | Notes |
+| ---- | ----------- | ------ | ----- |
 
 ---
 
