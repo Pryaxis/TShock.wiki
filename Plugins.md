@@ -26,6 +26,10 @@ A historical list of plugins is available on [the old repository](https://github
 * [BackTP](https://github.com/Ramiro-9/BackTP) by [Ramiro](https://github.com/Ramiro-9)
   * Saves your position before a teleport and lets you return with /back.
   * Tested on TShock 6.1.0.
+* [Case Insensitive Login](https://github.com/red9350/Case-Insensitive-Login-TShock-Plugin) by [red9350](https://github.com/red9350)
+  * Allows players to login without typing their username with correct upper/lowercase (so, case insensitive)
+  * Also implements a new /userlist console command to show all users currently in the database
+  * Tested on TShock 6.2.1.0.
 
 # Plugin frameworks
 
