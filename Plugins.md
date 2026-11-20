@@ -30,6 +30,9 @@ A historical list of plugins is available on [the old repository](https://github
   * Allows players to login without typing their username with correct upper/lowercase (so, case insensitive)
   * Also implements a new /userlist console command to show all users currently in the database
   * Tested on TShock 6.2.1.0.
+* [AntiCrawler](https://github.com/red9350/AntiCrawler-TShock-Plugin) by [red9350](https://github.com/red9350)
+  * Temporarily bans bots and crawlers, preventing the network thread from freezing
+  * Tested on TShock 6.2.1.0.
 
 # Plugin frameworks
 
