@@ -1,4 +1,4 @@
-`Updated as of Terraria v1.4.5.8`
+`Updated as of Terraria v1.4.6.2`
 
 <details>
 <summary>Table of Contents</summary>
@@ -166,6 +166,9 @@
    * [Sync Item Position [160]](#sync-item-position-160)
    * [Host Token [161]](#host-token-161)
    * [Damage NPC Ack [162]](#damage-npc-ack-162)
+   * [Server Info [163]](#server-info-163)
+   * [Player Platform Info [164]](#player-platform-info-164)
+   * [Custom Server Ack [165]](#custom-server-ack-165)
 - [Appendix](#appendix)
    * [Color Structure](#color-structure)
    * [Tile Structure](#tile-structure)
@@ -364,7 +367,7 @@
 | 1    | Event Info 8                      | Byte    | BitFlags: 1 = 10th Anniversary Worlds, 2 = Don't Starve World, 4 = Downed Deer Clops, 8 = Not The Bees World, 16 = Remix World, 32 = Unlocked Slime Blue Spawn, 64 = Combat Book Volume Two Was Used, 128 = Peddler's Satchel Was Used                                        |
 | 1    | Event Info 9                      | Byte    | BitFlags: 1 = Unlocked Slime Green Spawn, 2 = Unlocked Slime Old Spawn, 4 = Unlocked Slime Purple Spawn, 8 = Unlocked Slime Rainbow Spawn, 16 = Unlocked Slime Red Spawn, 32 = Unlocked Slime Yellow Spawn, 64 = Unlocked Slime Copper Spawn, 128 = Fast Forward Time To Dusk |
 | 1    | Event Info 10                     | Byte    | BitFlags: 1 = No Traps World, 2 = Zenith World, 4 = Unlocked Truffle Spawn, 8 = Vampire Seed, 16 = Infected Seed, 32 = Team-Based Spawn Seed, 64 = Sky Block World, 128 = Dual Dungeons Seed                                                                                  |
-| 1    | Event Info 11                     | Byte    | BitFlags: 1 = Low Tiles, 2 = Force Halloween Forever, 4 = Force XMas Forever, 8 = More Lightning Seed, 16 = No Lightning Seed                                                                                                                                                 |
+| 1    | Event Info 11                     | Byte    | BitFlags: 1 = Low Tiles, 2 = Force Halloween Forever, 4 = Force XMas Forever, 8 = More Lightning Seed, 16 = No Lightning Seed, 32 = No Spiders Seed                                                                                                                           |
 | 1    | Sundial Cooldown                  | Byte    | -                                                                                                                                                                                                                                                                             |
 | 1    | Moondial Cooldown                 | Byte    | -                                                                                                                                                                                                                                                                             |
 | 2    | Copper Ore Tier                   | Int16   | Tile ID 7 or 166                                                                                                                                                                                                                                                              |
@@ -398,6 +401,7 @@ This packet is used once in the connecting phase and does the following:
 | 4    | X                | Int32 | Player Spawn X |
 | 4    | Y                | Int32 | Player Spawn Y |
 | 1    | Team-Based Spawn | Byte  | -              |
+
 ## Status [9]
 
 ### Server -> Client
@@ -641,7 +645,7 @@ This packet is used once in the connecting phase and does the following:
 | 4    | Velocity Y          | Single | -                                                                                                                         |
 | 2    | Type                | Int16  | -                                                                                                                         |
 | 1    | ProjFlags1          | Byte   | BitFlags: 1 = AI[0], 2 = AI[1], 4 = ProjFlags2, 8 = BannerIdToRespondTo, 16 = Damage, 32 = Knockback, 64 = OriginalDamage |
-| 1    | ProjFlags2          | Byte   | BitFlags: 1 = AI[2], Only sent if ProjFlags2 flag is true                                                                 |
+| 1    | ProjFlags2          | Byte   | BitFlags: 1 = AI[2], 2 = projectile is active (?), 4 = new projectile(?), Only sent if ProjFlags2 flag is true            |
 | 4    | AI 0                | Single | Only sent if AI[0] flag is true                                                                                           |
 | 4    | AI 1                | Single | Only sent if AI[1] flag is true                                                                                           |
 | 2    | BannerIdToRespondTo | UInt16 | Only sent if BannerIdToRespondTo flag is true                                                                             |
@@ -790,11 +794,12 @@ It should be noted that this packet is _not_ sent when you open a regular chest.
 
 ### Server \<-> Client (Sync)
 
-| Size | Description    | Type   | Notes |
-| ---- | -------------- | ------ | ----- |
-| 1    | Player ID      | Byte   | -     |
-| 4    | Item Rotation  | Single | -     |
-| 2    | Item Animation | Int16  | -     |
+| Size | Description        | Type   | Notes |
+| ---- | ------------------ | ------ | ----- |
+| 1    | Player ID          | Byte   | -     |
+| 4    | Item Rotation      | Single | -     |
+| 2    | Item Animation     | Int16  | -     |
+| 2    | Item Animation Max | Int16  | -     |
 
 ## Player Mana [42]
 
@@ -1234,13 +1239,11 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 
 ### Server -> Client
 
-| Size | Description     | Type    | Notes                                             |
-| ---- | --------------- | ------- | ------------------------------------------------- |
-| 4    | TileEntityId    | Int32   | -                                                 |
-| 1    | UpdateTileFlag  | Boolean | If UpdateTileFlag is false, TileEntity is removed |
-| 1    | TileEntity Type | Byte    | Only sent if UpdateTileFlag is false              |
-| 2    | X               | Int16   | Only sent if UpdateTileFlag is false              |
-| 2    | Y               | Int16   | Only sent if UpdateTileFlag is false              |
+| Size | Description    | Type       | Notes                                             |
+| ---- | -------------- | ---------- | ------------------------------------------------- |
+| 4    | TileEntityId   | Int32      | -                                                 |
+| 1    | UpdateTileFlag | Boolean    | If UpdateTileFlag is false, TileEntity is removed |
+| ?    | TileEntity     | TileEntity | Only sent if UpdateTileFlag is true               |
 
 ## Place Tile Entity [87]
 
@@ -1266,14 +1269,14 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 | 2    | Use Animation      | UInt16 | if Flags1.UseAnimation                                                                                                       |
 | 2    | Use Time           | UInt16 | if Flags1.UseTime                                                                                                            |
 | 2    | Shoot              | Int16  | if Flags1.Shoot                                                                                                              |
-| 4    | ShootSpeed         | Float  | if Flags1.ShootSpeed                                                                                                         |
+| 4    | ShootSpeed         | Single | if Flags1.ShootSpeed                                                                                                         |
 | 1    | Flags2             | Byte   | if Flags1.NextFlags, BitFlags: 1 = Width, 2 = Height, 4 = Scale, 8 = Ammo, 16 = UseAmmo, 32 = NotAmmo                        |
-| 2    | Width              | Int16  | if Flags2.Width                                                                                                              |
-| 2    | Height             | Int16  | if Flags2.Height                                                                                                             |
-| 4    | Scale              | Float  | if Flags2.Scale                                                                                                              |
+| 4    | Scale              | Single | if Flags2.Scale                                                                                                              |
 | 2    | Ammo               | Int16  | If Flags2.Ammo                                                                                                               |
 | 2    | UseAmmo            | Int16  | If Flags2.UseAmmo                                                                                                            |
 | 1    | NotAmmo            | Bool   | If Flags2.NotAmmo                                                                                                            |
+
+Flags2[0] (Width) and Flags2[1] (Height) were removed in 1.4.6.x and are no longer read.
 
 ## Place Item Frame [89]
 
@@ -1291,20 +1294,20 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 
 ### Server \<-> Client (Sync)
 
-| Size | Description           | Type    | Notes                                                                |
-| ---- | --------------------- | ------- | -------------------------------------------------------------------- |
-| 2    | Item ID               | Int16   | If below 400 and NetID 0 Then Set NullIf ItemID is 400 Then New Item |
-| 4    | Position X            | Single  | -                                                                    |
-| 4    | Position Y            | Single  | -                                                                    |
-| 4    | Velocity X            | Single  | -                                                                    |
-| 4    | Velocity Y            | Single  | -                                                                    |
-| 2    | Stack                 | Int16   | -                                                                    |
-| 1    | Prefix                | Byte    | -                                                                    |
-| 1    | Flags                 | Byte    | 4 = Shimmered, 8 = Enemy Grab Delay Time                             |
-| 2    | Item NetID            | Int16   | -                                                                    |
-| 1    | Shimmered             | Boolean | Only sent if Shimmered flag is true                                  |
-| 1    | Shimmer Time          | Single  | Only sent if Shimmered flag is true                                  |
-| 1    | Enemy Grab Delay Time | Byte    | Only sent if Enemy Grab Delay Time flag is true                      |
+| Size | Description           | Type    | Notes                                                                    |
+| ---- | --------------------- | ------- | ------------------------------------------------------------------------ |
+| 2    | Item ID               | Int16   | If below 400 and NetID 0 Then Set Null<br>If ItemID is 400 Then New Item |
+| 4    | Position X            | Single  | -                                                                        |
+| 4    | Position Y            | Single  | -                                                                        |
+| 4    | Velocity X            | Single  | -                                                                        |
+| 4    | Velocity Y            | Single  | -                                                                        |
+| 2    | Stack                 | Int16   | -                                                                        |
+| 1    | Prefix                | Byte    | -                                                                        |
+| 1    | Flags                 | Byte    | 4 = Shimmered, 8 = Enemy Grab Delay Time                                 |
+| 2    | Item NetID            | Int16   | -                                                                        |
+| 1    | Shimmered             | Boolean | Only sent if Shimmered flag is true                                      |
+| 1    | Shimmer Time          | Single  | Only sent if Shimmered flag is true                                      |
+| 1    | Enemy Grab Delay Time | Byte    | Only sent if Enemy Grab Delay Time flag is true                          |
 
 ## Sync Emote Bubble [91]
 
@@ -1313,11 +1316,12 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 | Size | Description    | Type   | Notes                                         |
 | ---- | -------------- | ------ | --------------------------------------------- |
 | 4    | Emote ID       | Int32  | -                                             |
-| 1    | Anchor Type    | Byte   | -                                             |
-| 2    | Player ID      | UInt16 | Only sent if AnchorType != 255                |
-| 2    | Emote LifeTime | UInt16 | Only sent if AnchorType != 255                |
-| 1    | Emote          | Byte   | Only sent if AnchorType != 255                |
-| 2    | Emote MetaData | Int16  | Only sent if AnchorType != 255 and Emote \< 0 |
+| 1    | Anchor Type    | Byte   | If Anchor Type = 255, no further data is sent |
+| 2    | NPC ID         | UInt16 | Only sent if Anchor Type == 0                 |
+| 1    | Player ID      | Byte   | Only sent if Anchor Type == 1                 |
+| 4    | Projectile Key | Int32  | Only sent if Anchor Type == 2                 |
+| 2    | Emote LifeTime | UInt16 |                                               |
+| 1    | Emote          | Byte   |                                               |
 
 ## Sync Extra Value [92]
 
@@ -1574,14 +1578,14 @@ Note: 82 is sent prior to chat packets in 1.3.5.x. Instructs the server to load 
 
 ### Client -> Server
 
-| Size | Description         | Type                                    | Notes                       |
-| ---- | ------------------- | --------------------------------------- | --------------------------- |
-| 1    | Player ID           | Byte                                    | -                           |
-| ?    | Player Death Reason | [PlayerDeathReason](#playerdeathreason) | -                           |
-| 2    | Damage              | Int16                                   | -                           |
-| 1    | Hit Direction       | Byte                                    | -                           |
-| 1    | Flags               | Byte                                    | BitFlags: 1 = Crit, 2 = PvP |
-| 1    | Cooldown Counter    | SByte                                   | -                           |
+| Size | Description         | Type                                    | Notes                                      |
+| ---- | ------------------- | --------------------------------------- | ------------------------------------------ |
+| 1    | Player ID           | Byte                                    | -                                          |
+| ?    | Player Death Reason | [PlayerDeathReason](#playerdeathreason) | -                                          |
+| 2    | Damage              | Int16                                   | -                                          |
+| 1    | Hit Direction       | Byte                                    | -                                          |
+| 1    | Flags               | Byte                                    | BitFlags: 1 = Crit, 2 = PvP, 4 = Dodgeable |
+| 1    | Cooldown Counter    | SByte                                   | -                                          |
 
 ## PlayerDeathV2 [118]
 
@@ -2040,6 +2044,45 @@ Sent by the client code in TrySyncingMyPlayer twice when a player moves an item 
 
 | Size | Description | Type   | Notes |
 | ---- | ----------- | ------ | ----- |
+
+## Server Info [163]
+
+### Server -> Client
+
+| Size | Description           | Type    | Notes             |
+| ---- | --------------------- | ------- | ----------------- |
+| 4    | Listen Port           | Int32   | -                 |
+| ?    | World Name            | String  | -                 |
+| ?    | Host Name             | String  | -                 |
+| 2    | Max Tiles X           | UInt16  | -                 |
+| 1    | Has Crimson           | Boolean | -                 |
+| 4    | Game Mode             | Int32   | -                 |
+| 1    | Max Net Players       | Byte    | -                 |
+| 1    | Active Players        | Byte    | -                 |
+| ?    | (empty string)        | String  | -                 |
+| 1    | UPNP Port Mapped      | Boolean | ServerHasRemoteIP |
+| ?    | UPNP External Address | String  | ServerRemoteIP    |
+| 4    | UPNP External Port    | Int32   | ServerRemotePort  |
+
+## Player Platform Info [164]
+
+### Server <-> Client
+
+| Size | Description   | Type    | Notes                                                                                                                                                                |
+| ---- | ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Player Index  | Byte    | -                                                                                                                                                                    |
+| 1    | Platform ID   | Byte    | 0 = None, 1 = Stadia, 2 = Xbox, 3 = PSN, 4 = Editor, 5 = Nintendo, 6 = Steam, 7 = Game Center, 8 = Google, 9 = Unknown PC, 10 = Unknown Mobile, 11 = Unknown Console |
+| ?    | Platform Name | String  | Only sent if Platform ID = Nintendo                                                                                                                                  |
+| ?    | Player ID     | String  | -                                                                                                                                                                    |
+| 1    | Is Host       | Boolean | True if the sender is both the server and a player                                                                                                                   |
+
+## Custom Server Ack [165]
+
+### Server <-> Client
+
+| Size | Description | Type                         | Notes                                  |
+| ---- | ----------- | ---------------------------- | -------------------------------------- |
+| 2    | -           | Byte * 2 (7 Bit Encoded Int) | Not currently used by vanilla Terraria |
 
 ---
 
